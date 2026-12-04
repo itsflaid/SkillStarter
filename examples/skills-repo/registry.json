@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "skills": {
+    "anti-slop-secure-web": {
+      "source": "./skills/anti-slop-secure-web",
+      "description": "Frontend non-generic + backend aman (threat-model dulu)",
+      "tags": ["web", "security", "design"]
+    },
+    "conventional-commits": {
+      "source": "./skills/conventional-commits",
+      "description": "Format commit message Conventional Commits",
+      "tags": ["git"]
+    }
+  },
+  "presets": {
+    "web-secure": {
+      "description": "Dasar projek web: UI anti-slop + keamanan backend",
+      "skills": ["anti-slop-secure-web"]
+    },
+    "sveltekit-full": {
+      "description": "SvelteKit + Drizzle starter",
+      "extends": ["web-secure"],
+      "skills": ["conventional-commits"],
+      "detect": { "deps": ["@sveltejs/kit", "drizzle-orm"] },
+      "agentsMd": "Baca skill anti-slop-secure-web sebelum bikin UI, auth, atau endpoint."
+    }
+  }
+}

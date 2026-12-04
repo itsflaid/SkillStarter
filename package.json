@@ -1,0 +1,48 @@
+{
+  "name": "skillstarter",
+  "version": "0.1.0",
+  "description": "Package manager buat skill agent: pilih skill mentah atau preset, otomatis terpasang ke projek (Claude Code, OpenCode, Codex, dll).",
+  "type": "module",
+  "bin": {
+    "skillstarter": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "examples"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm run build && npm test"
+  },
+  "keywords": [
+    "agent-skills",
+    "claude-code",
+    "opencode",
+    "codex",
+    "cli",
+    "skills"
+  ],
+  "author": "itsflaid",
+  "license": "MIT",
+  "dependencies": {
+    "@clack/prompts": "^0.7.0",
+    "commander": "^12.1.0",
+    "tar": "^7.5.24",
+    "yaml": "^2.9.1",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  }
+}
