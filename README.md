@@ -1,5 +1,9 @@
 # skillstarter
 
+[![npm version](https://img.shields.io/npm/v/skillstarter.svg)](https://www.npmjs.com/package/skillstarter)
+[![npm license](https://img.shields.io/npm/l/skillstarter.svg)](LICENSE)
+[![node](https://img.shields.io/badge/node-%3E%3D20-339933?logo=nodedotjs&logoColor=white)](package.json)
+
 Package manager buat **skill agent** (`SKILL.md` + folder pendukungnya). Pilih skill mentah atau **preset** (gabungan beberapa skill), dan otomatis terpasang ke projek buat Claude Code, OpenCode, Codex, atau folder custom.
 
 ```bash
@@ -79,7 +83,23 @@ Folder tujuan yang sama (misal `codex` dan `agents`) otomatis digabung, jadi cum
 - `detect.deps`: kalau semua dependency itu ada di `package.json`, `init` otomatis nyaranin preset ini.
 - `agentsMd`: catatan yang ikut ditulis ke blok `AGENTS.md`.
 
-Default registry: `github:itsflaid/skills` (file `registry.json` di root repo itu). Contoh lengkap ada di `examples/skills-repo/`.
+Default registry: folder `registry/` di repo ini (`github:itsflaid/SkillStarter/registry`). Karena dibaca langsung dari GitHub, nambah skill atau ganti preset cukup `git push`, nggak perlu `npm publish`.
+
+### Isi registry bawaan
+
+Skill sendiri ada di `registry/skills/`, sisanya nunjuk ke repo orang lain dan **dipin ke commit SHA** (nggak ikut berubah kalau repo aslinya diubah). `list --available` nampilin lisensi tiap skill.
+
+| Preset | Isi |
+|---|---|
+| `fe-design` | frontend-design, web-design-guidelines, frontend-ui-engineering, accessibility-engineering |
+| `anti-slop` | anti-slop-secure-web, frontend-design |
+| `backend-optimized` | supabase-postgres-best-practices, neon-postgres, performance-optimization, api-and-interface-design |
+| `backend-secure` | anti-slop-secure-web, security-and-hardening, sharp-edges |
+| `code-audit` | audit-context-building, code-review-and-quality, differential-review, sharp-edges, fp-check, variant-analysis, code-audit-report |
+| `sveltekit-fullstack` | fe-design + backend-optimized + backend-secure + conventional-commits |
+| `nextjs-fullstack` | fe-design + backend-optimized + backend-secure + react-best-practices + conventional-commits |
+
+Sumber skill pihak ketiga: `anthropics/skills`, `vercel-labs/agent-skills`, `addyosmani/agent-skills`, `supabase/agent-skills`, `neondatabase/agent-skills`, `trailofbits/skills`. Lisensinya MIT / Apache-2.0, kecuali skill Trail of Bits yang **CC-BY-SA-4.0** (di-link, nggak disalin ke repo ini; kalau skill-nya kamu modifikasi lalu bagikan, ikuti aturan ShareAlike). Mau update versinya? Ganti SHA di `registry/registry.json`, lalu `skillstarter add <skill>` ulang.
 
 **Banyak registry:** `skillstarter registry add kawan github:kawan/skills`. Kalau id yang sama ada di dua registry, tulis pakai prefix: `skillstarter add kawan/frontend-design`.
 
@@ -106,6 +126,6 @@ npm run build        # hasil di dist/cli.js
 npm link             # coba lokal: skillstarter --help
 ```
 
-Rilis ke npm: `npm publish` (script `prepublishOnly` jalanin typecheck + build + test dulu).
+Registry ada di `registry/` (bukan bagian paket npm). Tes pakai fixture lokal di `tests/fixtures/registry` supaya nggak butuh network. Rilis ke npm: `npm publish` (script `prepublishOnly` jalanin typecheck + build + test dulu).
 
 MIT

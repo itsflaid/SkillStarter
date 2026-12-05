@@ -21,6 +21,7 @@ const RegistrySkillSchema = z.object({
   source: z.string(),
   description: z.string().optional(),
   tags: z.array(z.string()).default([]),
+  license: z.string().optional(),
 });
 export type RegistrySkill = z.infer<typeof RegistrySkillSchema>;
 
@@ -58,7 +59,7 @@ export type Lock = z.infer<typeof LockSchema>;
 export const ConfigSchema = z.object({
   registries: z
     .array(z.object({ name: z.string().regex(idRe), source: z.string() }))
-    .default([{ name: "flaid", source: "github:itsflaid/skills" }]),
+    .default([{ name: "flaid", source: "github:itsflaid/SkillStarter/registry" }]),
   agentDirs: z
     .record(z.object({ project: z.string(), global: z.string() }))
     .default({}),

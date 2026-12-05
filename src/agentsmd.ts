@@ -19,7 +19,9 @@ function buildBlock(scope: Scope, lock: Lock): string {
     if (desc.length > 160) desc = `${desc.slice(0, 157)}...`;
     lines.push(`- **${id}** (\`${e.installedTo[0]}\`)${desc ? `: ${desc}` : ""}`);
   }
-  const notes = Object.entries(lock.notes);
+  // buang catatan yang sudah tercakup utuh di catatan preset lain (preset gabungan vs preset induknya)
+  const all = Object.entries(lock.notes);
+  const notes = all.filter(([k, v]) => !all.some(([k2, v2]) => k2 !== k && (v2.includes(v) && (v2.length > v.length || k2 < k))));
   if (notes.length) {
     lines.push("", "### Catatan preset", "");
     for (const [preset, note] of notes) lines.push(`- **${preset}**: ${note}`);

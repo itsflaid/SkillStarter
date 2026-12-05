@@ -9,8 +9,7 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE",
-    "examples"
+    "LICENSE"
   ],
   "engines": {
     "node": ">=20"
@@ -44,5 +43,13 @@
     "tsup": "^8.5.1",
     "typescript": "^5.9.3",
     "vitest": "^2.1.9"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/itsflaid/SkillStarter.git"
+  },
+  "homepage": "https://github.com/itsflaid/SkillStarter#readme",
+  "bugs": {
+    "url": "https://github.com/itsflaid/SkillStarter/issues"
   }
 }

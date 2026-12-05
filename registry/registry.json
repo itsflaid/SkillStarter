@@ -1,0 +1,263 @@
+{
+  "version": 1,
+  "skills": {
+    "anti-slop-secure-web": {
+      "source": "./skills/anti-slop-secure-web",
+      "description": "Rencana desain dulu biar UI nggak generik + threat model dulu buat backend (auth, validasi, akses data)",
+      "license": "MIT",
+      "tags": [
+        "fe",
+        "anti-slop",
+        "security"
+      ]
+    },
+    "code-audit-report": {
+      "source": "./skills/code-audit-report",
+      "description": "Audit berbukti, hasilnya AUDIT.md + daftar tugas yang bisa langsung dieksekusi agent",
+      "license": "MIT",
+      "tags": [
+        "audit"
+      ]
+    },
+    "conventional-commits": {
+      "source": "./skills/conventional-commits",
+      "description": "Format commit message Conventional Commits",
+      "license": "MIT",
+      "tags": [
+        "git"
+      ]
+    },
+    "frontend-design": {
+      "source": "github:anthropics/skills/skills/frontend-design@c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "description": "Arah estetika, tipografi, dan pilihan visual yang nggak kayak template",
+      "license": "Apache-2.0",
+      "tags": [
+        "fe",
+        "design"
+      ]
+    },
+    "web-design-guidelines": {
+      "source": "github:vercel-labs/agent-skills/skills/web-design-guidelines@5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "description": "Review UI terhadap Web Interface Guidelines (aksesibilitas, UX, kualitas)",
+      "license": "MIT",
+      "tags": [
+        "fe",
+        "design",
+        "review"
+      ]
+    },
+    "frontend-ui-engineering": {
+      "source": "github:addyosmani/agent-skills/skills/frontend-ui-engineering@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "description": "Bangun UI production-grade: komponen, state, responsif",
+      "license": "MIT",
+      "tags": [
+        "fe"
+      ]
+    },
+    "accessibility-engineering": {
+      "source": "github:addyosmani/agent-skills/skills/accessibility-engineering@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "description": "Aksesibilitas (WCAG, keyboard, screen reader) sejak implementasi",
+      "license": "MIT",
+      "tags": [
+        "fe",
+        "a11y"
+      ]
+    },
+    "react-best-practices": {
+      "source": "github:vercel-labs/agent-skills/skills/react-best-practices@5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "description": "Optimasi performa React/Next.js dari Vercel Engineering",
+      "license": "MIT",
+      "tags": [
+        "fe",
+        "react",
+        "nextjs",
+        "perf"
+      ]
+    },
+    "supabase-postgres-best-practices": {
+      "source": "github:supabase/agent-skills/skills/supabase-postgres-best-practices@c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "description": "Best practice Postgres: index, query, skema, locking (berlaku di Postgres mana pun)",
+      "license": "MIT",
+      "tags": [
+        "backend",
+        "postgres",
+        "perf"
+      ]
+    },
+    "neon-postgres": {
+      "source": "github:neondatabase/agent-skills/skills/neon-postgres@c8a07aa24151d9bfec2013702360e84607be50e0",
+      "description": "Panduan Neon serverless Postgres: koneksi, branching, driver",
+      "license": "Apache-2.0",
+      "tags": [
+        "backend",
+        "postgres",
+        "neon"
+      ]
+    },
+    "performance-optimization": {
+      "source": "github:addyosmani/agent-skills/skills/performance-optimization@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "description": "Ukur dulu baru optimasi: frontend, backend, query, database",
+      "license": "MIT",
+      "tags": [
+        "perf"
+      ]
+    },
+    "api-and-interface-design": {
+      "source": "github:addyosmani/agent-skills/skills/api-and-interface-design@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "description": "Desain API dan batas modul yang stabil",
+      "license": "MIT",
+      "tags": [
+        "backend",
+        "api"
+      ]
+    },
+    "security-and-hardening": {
+      "source": "github:addyosmani/agent-skills/skills/security-and-hardening@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "description": "Pengerasan kode: input, auth, secret, dependency",
+      "license": "MIT",
+      "tags": [
+        "security",
+        "backend"
+      ]
+    },
+    "code-review-and-quality": {
+      "source": "github:addyosmani/agent-skills/skills/code-review-and-quality@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "description": "Review kode multi-aspek sebelum merge",
+      "license": "MIT",
+      "tags": [
+        "audit",
+        "review"
+      ]
+    },
+    "audit-context-building": {
+      "source": "github:trailofbits/skills/plugins/audit-context-building/skills/audit-context-building@149d7b21f4067765b82e67029730b42d228ef4b4",
+      "description": "Pahami codebase per fungsi sebelum cari bug (asumsi, jaminan, aliran data)",
+      "license": "CC-BY-SA-4.0",
+      "tags": [
+        "audit",
+        "security"
+      ]
+    },
+    "differential-review": {
+      "source": "github:trailofbits/skills/plugins/differential-review/skills/differential-review@149d7b21f4067765b82e67029730b42d228ef4b4",
+      "description": "Review keamanan untuk perubahan (PR/commit/diff) dengan riwayat git",
+      "license": "CC-BY-SA-4.0",
+      "tags": [
+        "audit",
+        "security",
+        "review"
+      ]
+    },
+    "sharp-edges": {
+      "source": "github:trailofbits/skills/plugins/sharp-edges/skills/sharp-edges@149d7b21f4067765b82e67029730b42d228ef4b4",
+      "description": "Cari API, konfigurasi, dan desain yang gampang bikin salah dan celah",
+      "license": "CC-BY-SA-4.0",
+      "tags": [
+        "audit",
+        "security"
+      ]
+    },
+    "fp-check": {
+      "source": "github:trailofbits/skills/plugins/fp-check/skills/fp-check@149d7b21f4067765b82e67029730b42d228ef4b4",
+      "description": "Verifikasi dugaan bug: true positive atau false positive",
+      "license": "CC-BY-SA-4.0",
+      "tags": [
+        "audit",
+        "security"
+      ]
+    },
+    "variant-analysis": {
+      "source": "github:trailofbits/skills/plugins/variant-analysis/skills/variant-analysis@149d7b21f4067765b82e67029730b42d228ef4b4",
+      "description": "Setelah ketemu satu bug, cari pola serupa di seluruh codebase",
+      "license": "CC-BY-SA-4.0",
+      "tags": [
+        "audit",
+        "security"
+      ]
+    }
+  },
+  "presets": {
+    "fe-design": {
+      "description": "Desain FE yang punya karakter + aksesibel + dicek pakai guideline",
+      "skills": [
+        "frontend-design",
+        "web-design-guidelines",
+        "frontend-ui-engineering",
+        "accessibility-engineering"
+      ]
+    },
+    "anti-slop": {
+      "description": "UI anti generik: rencana desain dulu, arah estetika jelas",
+      "skills": [
+        "anti-slop-secure-web",
+        "frontend-design"
+      ],
+      "agentsMd": "Sebelum bikin UI baru, tulis rencana desain (arah estetika, tipografi, palet) dulu. Hindari tampilan template default."
+    },
+    "backend-optimized": {
+      "description": "Backend ngebut: Postgres/Neon, query, desain API, ukur sebelum optimasi",
+      "skills": [
+        "supabase-postgres-best-practices",
+        "neon-postgres",
+        "performance-optimization",
+        "api-and-interface-design"
+      ],
+      "agentsMd": "Ukur dulu (profil/EXPLAIN) sebelum optimasi. Cek N+1, index, dan pagination di tiap endpoint list."
+    },
+    "backend-secure": {
+      "description": "Backend aman: threat model, validasi, hardening, cek footgun",
+      "skills": [
+        "anti-slop-secure-web",
+        "security-and-hardening",
+        "sharp-edges"
+      ],
+      "agentsMd": "Tulis threat model ringkas sebelum bikin auth, endpoint, atau akses data. Validasi semua input di server."
+    },
+    "code-audit": {
+      "description": "Audit kode berbukti: peta konteks, review, verifikasi, laporan AUDIT.md",
+      "skills": [
+        "audit-context-building",
+        "code-review-and-quality",
+        "differential-review",
+        "sharp-edges",
+        "fp-check",
+        "variant-analysis",
+        "code-audit-report"
+      ],
+      "agentsMd": "Untuk audit: bangun konteks dulu, setiap temuan wajib berbukti (path:baris), hasil ditulis ke AUDIT.md."
+    },
+    "sveltekit-fullstack": {
+      "description": "SvelteKit + Postgres: FE berkarakter, backend cepat dan aman",
+      "extends": [
+        "fe-design",
+        "backend-optimized",
+        "backend-secure"
+      ],
+      "skills": [
+        "conventional-commits"
+      ],
+      "detect": {
+        "deps": [
+          "@sveltejs/kit"
+        ]
+      }
+    },
+    "nextjs-fullstack": {
+      "description": "Next.js: FE berkarakter + perf React, backend cepat dan aman",
+      "extends": [
+        "fe-design",
+        "backend-optimized",
+        "backend-secure"
+      ],
+      "skills": [
+        "react-best-practices",
+        "conventional-commits"
+      ],
+      "detect": {
+        "deps": [
+          "next"
+        ]
+      }
+    }
+  }
+}

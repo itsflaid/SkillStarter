@@ -9,7 +9,7 @@ import { RegistrySchema } from "../src/schema.js";
 import { deriveId, normalizeSource, parseSource, sourceKey } from "../src/source.js";
 import { hashDir } from "../src/util.js";
 
-const EXAMPLE = path.resolve(__dirname, "../examples/skills-repo");
+const EXAMPLE = path.resolve(__dirname, "fixtures/registry");
 let tmp: string;
 let proj: string;
 const cwd = process.cwd();

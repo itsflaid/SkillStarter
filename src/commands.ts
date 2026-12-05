@@ -419,19 +419,41 @@ export async function cmdUpdate(names: string[], opts: Opts): Promise<void> {
 }
 
 export async function cmdList(opts: Opts): Promise<void> {
+  const dim = (t: string) => `[2m${t}[0m`;
+  const red = (t: string) => `[31m${t}[0m`;
+  const bold = (t: string) => `[1m${t}[0m`;
+  const white = (t: string) => `[37m${t}[0m`;
+
   if (opts.available) {
     const catalog = await openCatalog();
     for (const r of catalog.registries) {
-      console.log(`\n[${r.name}] ${r.source}`);
       const skills = Object.entries(r.data.skills);
-      console.log(`  skill (${skills.length}):`);
-      for (const [id, s] of skills) console.log(`    ${id}${s.description ? `  — ${s.description}` : ""}`);
       const presets = catalog.allPresets().filter((h) => h.reg === r);
-      console.log(`  preset (${presets.length}):`);
-      for (const h of presets) console.log(`    ${h.id}${h.preset.description ? `  — ${h.preset.description}` : ""}`);
+      const skillPad = Math.max(0, ...skills.map(([id]) => id.length));
+      const presetPad = Math.max(0, ...presets.map((h) => h.id.length));
+
+      console.log("");
+      console.log(`  ${bold(red(`[${r.name}]`))} ${dim(r.source)}`);
+      console.log(`  ${dim("─".repeat(60))}`);
+
+      console.log(`  ${bold(red("Skills"))} ${dim(`(${skills.length})`)}`);
+      for (const [id, s] of skills) {
+        const lic = s.license ? dim(` [${s.license}]`) : "";
+        const desc = s.description ? dim(`  ${s.description}`) : "";
+        console.log(`    ${white(id.padEnd(skillPad))}${lic}${desc}`);
+      }
+
+      console.log("");
+      console.log(`  ${bold(red("Presets"))} ${dim(`(${presets.length})`)}`);
+      for (const h of presets) {
+        const desc = h.preset.description ? dim(`  ${h.preset.description}`) : "";
+        console.log(`    ${white(h.id.padEnd(presetPad))}${desc}`);
+      }
+      console.log("");
     }
     return;
   }
+
   const scope = getScope(!!opts.global);
   const lock = readLock(scope);
   const manifest = readManifest(scope);
@@ -440,11 +462,22 @@ export async function cmdList(opts: Opts): Promise<void> {
     console.log("Belum ada skill terpasang. Coba: skillstarter init");
     return;
   }
-  if (manifest) console.log(`agent: ${manifest.agents.join(", ")}${manifest.presets.length ? `\npreset: ${manifest.presets.join(", ")}` : ""}\n`);
-  if (entries.length === 0) console.log("(belum ada skill)");
-  for (const [id, e] of entries) {
-    console.log(`${id}  ${e.sha ? `@${e.sha.slice(0, 7)}` : e.link ? "link" : "local"}  [${e.via.join(", ")}]\n    → ${e.installedTo.join(", ")}`);
+  if (manifest) {
+    console.log("");
+    console.log(`  ${bold(red("Agent"))}   ${manifest.agents.join(", ")}`);
+    if (manifest.presets.length) console.log(`  ${bold(red("Preset"))}  ${manifest.presets.join(", ")}`);
+    console.log("");
   }
+  if (entries.length === 0) {
+    console.log(`  ${dim("(belum ada skill)")}`);
+    return;
+  }
+  for (const [id, e] of entries) {
+    const ver = e.sha ? `@${e.sha.slice(0, 7)}` : e.link ? "link" : "local";
+    console.log(`  ${white(id)} ${dim(ver)} ${dim(`[${e.via.join(", ")}]`)}`);
+    console.log(`    ${dim("->")} ${e.installedTo.join(", ")}`);
+  }
+  console.log("");
 }
 
 export async function cmdRegistry(action: string, args: string[]): Promise<void> {
