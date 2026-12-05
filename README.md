@@ -126,6 +126,21 @@ npm run build        # hasil di dist/cli.js
 npm link             # coba lokal: skillstarter --help
 ```
 
-Registry ada di `registry/` (bukan bagian paket npm). Tes pakai fixture lokal di `tests/fixtures/registry` supaya nggak butuh network. Rilis ke npm: `npm publish` (script `prepublishOnly` jalanin typecheck + build + test dulu).
+Registry ada di `registry/` (bukan bagian paket npm). Tes pakai fixture lokal di `tests/fixtures/registry` supaya nggak butuh network.
+
+## Rilis
+
+Rilis otomatis lewat GitHub Actions (`.github/workflows/publish.yml`), dipicu tag `v*.*.*`:
+
+```bash
+npm version patch   # atau minor/major, otomatis bikin commit + tag
+git push --follow-tags
+```
+
+Workflow menjalankan typecheck + build + test, publish ke npm via **OIDC trusted publishing** (tanpa token npm), lalu membuat GitHub Release. `ci.yml` jalan di setiap push/PR (matrix OS + Node) plus smoke test tarball hasil `npm pack`.
+
+Sekali setup: di npmjs.com → package `skillstarter` → **Settings → Trusted Publisher → GitHub Actions**, isi owner `itsflaid`, repo `SkillStarter`, workflow `publish.yml`. Setelah itu rilis berikutnya cukup push tag.
+
+`npm publish` manual juga masih bisa, tapi kena OTP/2FA.
 
 MIT

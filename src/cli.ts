@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 import { Command } from "commander";
 import { cmdAdd, cmdInit, cmdList, cmdPublish, cmdRegistry, cmdRemove, cmdSync, cmdUpdate, cmdUse, type Opts } from "./commands.js";
+import { styledHelp } from "./help.js";
 import { banner, ui } from "./ui.js";
 
 const program = new Command();
 
 banner();
+program.configureHelp({ formatHelp: styledHelp });
 
 function run<A extends unknown[]>(fn: (...args: A) => Promise<void>) {
   return async (...args: A) => {
