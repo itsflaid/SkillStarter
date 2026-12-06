@@ -7,6 +7,12 @@ dan proyek ini memakai [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-06
+
+### Added
+
+- Ajakan kontribusi di akhir `list --available`, lengkap dengan tautan ke repo.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added
@@ -32,5 +38,6 @@ dan proyek ini memakai [Semantic Versioning](https://semver.org/lang/id/).
 - `remove` hanya menyentuh folder yang tercatat di lockfile.
 - Folder yang bukan hasil skillstarter atau sudah diedit manual tidak ditimpa tanpa `--force`.
 
-[Unreleased]: https://github.com/itsflaid/SkillStarter/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/itsflaid/SkillStarter/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/itsflaid/SkillStarter/releases/tag/v0.3.0
 [0.1.0]: https://github.com/itsflaid/SkillStarter/releases/tag/v0.1.0
