@@ -10,7 +10,7 @@ type Key = "up" | "down" | "left" | "right" | "enter" | "space" | "esc" | "ctrlc
 function parseKey(buf: Buffer): Key {
   const s = buf.toString("utf8");
   if (s === "\x03") return "ctrlc";
-  if (s === "\r" || s === "\n") return "enter";
+  if (s === "\r" || s === "\n" || s === "\r\n") return "enter";
   if (s === " ") return "space";
   if (s === "\x1b[A" || s === "\x1bOA") return "up";
   if (s === "\x1b[B" || s === "\x1bOB") return "down";
