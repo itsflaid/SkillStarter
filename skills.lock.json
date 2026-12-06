@@ -2,6 +2,17 @@
   "version": 1,
   "notes": {},
   "skills": {
+    "anti-slop-secure-web": {
+      "source": "github:itsflaid/SkillStarter/registry/skills/anti-slop-secure-web",
+      "sha": "536c3d6cfa0526cae2886ba45fa83359ab79a267",
+      "hash": "sha256-62715576ead34e242eab29f2cdbaa13e9721db5df8d263c547df072bc9f47bcc",
+      "via": [
+        "manual"
+      ],
+      "installedTo": [
+        ".opencode/skills/anti-slop-secure-web"
+      ]
+    },
     "conventional-commits": {
       "source": "github:itsflaid/SkillStarter/registry/skills/conventional-commits",
       "sha": "da269c68a4927aef0b7096075b652bed701dd3fc",
@@ -22,6 +33,17 @@
       ],
       "installedTo": [
         ".opencode/skills/karpathy-guidelines"
+      ]
+    },
+    "sharp-edges": {
+      "source": "github:trailofbits/skills/plugins/sharp-edges/skills/sharp-edges@149d7b21f4067765b82e67029730b42d228ef4b4",
+      "sha": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "hash": "sha256-ce64bc8fd67cf546bff10b02f8b427fcc3c2f137aaa2942fdaca3d17802a16d5",
+      "via": [
+        "manual"
+      ],
+      "installedTo": [
+        ".opencode/skills/sharp-edges"
       ]
     }
   }
