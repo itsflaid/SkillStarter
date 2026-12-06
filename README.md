@@ -103,6 +103,8 @@ Skill sendiri ada di `registry/skills/`, sisanya nunjuk ke repo orang lain dan *
 | `sveltekit-fullstack` | fe-design + backend-optimized + backend-secure + conventional-commits |
 | `nextjs-fullstack` | fe-design + backend-optimized + backend-secure + nextjs + react-best-practices + conventional-commits |
 | `nextjs` | next-performance, next-bundle-optimizer, next-dev-loop, next-cache-components-optimizer |
+| `nestjs` | nestjs, nestjs-feature, nestjs-auth |
+| `backend-api` | api-and-interface-design, api-design-principles, nodejs-backend, openapi-spec-generation |
 | `svelte` | svelte-core-bestpractices, svelte-code-writer |
 | `vue` | vue, vue-best-practices, vue-router-best-practices, vue-pinia-best-practices, vue-testing-best-practices |
 | `nuxt` | vue + nuxt, nuxt-ui, vite |
@@ -117,7 +119,7 @@ Skill sendiri ada di `registry/skills/`, sisanya nunjuk ke repo orang lain dan *
 | `upstash` | upstash-redis-js, upstash-ratelimit-js, upstash-qstash-js, upstash-workflow-js |
 | `expo` | react-native-skills, expo-native-ui, expo-data-fetching, expo-animation, eas-update |
 
-Sumber skill pihak ketiga: `anthropics/skills`, `vercel-labs/agent-skills`, `addyosmani/agent-skills`, `supabase/agent-skills`, `neondatabase/agent-skills`, `trailofbits/skills`, plus repo resmi library: `greensock/gsap-skills`, `vercel/next.js`, `sveltejs/ai-tools`, `angular/skills`, `shadcn-ui/ui`, `nuxt/ui`, `prisma/skills`, `firebase/agent-skills`, `get-convex/agent-skills`, `expo/skills`, dan lainnya (lihat `list --available`). Skill komunitas: `vuejs-ai/skills`, `antfu/skills`, `CloudAI-X/threejs-skills`, `emalorenzo/three-agent-skills`, `patricio0312rev/skills`, `wshobson/agents`. Lisensinya MIT / Apache-2.0, kecuali skill Trail of Bits yang **CC-BY-SA-4.0** (di-link, nggak disalin ke repo ini; kalau skill-nya kamu modifikasi lalu bagikan, ikuti aturan ShareAlike). Mau update versinya? Ganti SHA di `registry/registry.json`, lalu `skillstarter add <skill>` ulang.
+Sumber skill pihak ketiga: `anthropics/skills`, `vercel-labs/agent-skills`, `addyosmani/agent-skills`, `supabase/agent-skills`, `neondatabase/agent-skills`, `trailofbits/skills`, plus repo resmi library: `greensock/gsap-skills`, `vercel/next.js`, `nestjs/agent-skills`, `fastapi/fastapi`, `laravel/boost`, `sveltejs/ai-tools`, `angular/skills`, `shadcn-ui/ui`, `nuxt/ui`, `prisma/skills`, `firebase/agent-skills`, `get-convex/agent-skills`, `expo/skills`, dan lainnya (lihat `list --available`). Skill komunitas: `vuejs-ai/skills`, `antfu/skills`, `CloudAI-X/threejs-skills`, `emalorenzo/three-agent-skills`, `patricio0312rev/skills`, `wshobson/agents`. Lisensinya MIT / Apache-2.0, kecuali skill Trail of Bits yang **CC-BY-SA-4.0** (di-link, nggak disalin ke repo ini; kalau skill-nya kamu modifikasi lalu bagikan, ikuti aturan ShareAlike). Mau update versinya? Ganti SHA di `registry/registry.json`, lalu `skillstarter add <skill>` ulang.
 
 **Banyak registry:** `skillstarter registry add kawan github:kawan/skills`. Kalau id yang sama ada di dua registry, tulis pakai prefix: `skillstarter add kawan/frontend-design`.
 

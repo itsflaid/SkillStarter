@@ -13,6 +13,8 @@ dan proyek ini memakai [Semantic Versioning](https://semver.org/lang/id/).
 - 85 skill pihak ketiga (dipin ke SHA): GSAP, Three.js/R3F, Framer Motion, shadcn, Tailwind, UnoCSS, Next.js, Svelte, Vue, Nuxt, Angular, React Router, Hono, Cloudflare, Prisma, Firebase, Convex, MongoDB, Redis, Upstash, Turso, PlanetScale, Clerk, Expo, Playwright, Vitest.
 - Preset per library dengan auto-detect dari `package.json`: `gsap`, `threejs`, `nextjs`, `svelte`, `vue`, `nuxt`, `angular`, `shadcn-tailwind`, `prisma`, `firebase`, `convex`, `clerk`, `upstash`, `expo`.
 
+- Skill Backend & API: NestJS (resmi), FastAPI (resmi), Laravel (resmi), prinsip desain API REST/GraphQL, backend Node.js, dan OpenAPI. Preset baru: `nestjs`, `backend-api`.
+
 ### Changed
 
 - `react-best-practices` pindah ke Framework Web; `supabase-postgres-best-practices` dan `neon-postgres` pindah ke Database & Auth.

@@ -775,6 +775,54 @@
       "description": "Vitest: unit test cepat, mocking, API mirip Jest",
       "license": "MIT",
       "category": "workflow"
+    },
+    "nestjs": {
+      "source": "github:nestjs/agent-skills/plugins/nestjs/skills/nestjs@530e2fcc8fc9b02124e3d2445eca8cdb0195cd3f",
+      "description": "NestJS resmi: struktur proyek, modul, Nest CLI, kesalahan umum agent",
+      "license": "MIT",
+      "category": "backend"
+    },
+    "nestjs-feature": {
+      "source": "github:nestjs/agent-skills/plugins/nestjs/skills/nestjs-feature@530e2fcc8fc9b02124e3d2445eca8cdb0195cd3f",
+      "description": "NestJS resmi: endpoint, controller, validasi, status code, error body",
+      "license": "MIT",
+      "category": "backend"
+    },
+    "nestjs-auth": {
+      "source": "github:nestjs/agent-skills/plugins/nestjs/skills/nestjs-auth@530e2fcc8fc9b02124e3d2445eca8cdb0195cd3f",
+      "description": "NestJS resmi: sign-in, sesi, token, API key, permission",
+      "license": "MIT",
+      "category": "backend"
+    },
+    "fastapi": {
+      "source": "github:fastapi/fastapi/fastapi/.agents/skills/fastapi@0124309edd2a59c8413716739e267c4f4e6e2d14",
+      "description": "FastAPI resmi: Pydantic, dependency, streaming/SSE, konvensi terbaru",
+      "license": "MIT",
+      "category": "backend"
+    },
+    "laravel-best-practices": {
+      "source": "github:laravel/boost/.ai/laravel/skill/laravel-best-practices@7d886a5f256dae52cdbf24eaef58e1b42b1387ab",
+      "description": "Laravel resmi: controller, Eloquent, N+1, cache, otorisasi, queue",
+      "license": "MIT",
+      "category": "backend"
+    },
+    "api-design-principles": {
+      "source": "github:wshobson/agents/plugins/backend-development/skills/api-design-principles@e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "description": "Prinsip desain API REST dan GraphQL yang konsisten dan scalable",
+      "license": "MIT",
+      "category": "backend"
+    },
+    "nodejs-backend": {
+      "source": "github:iliaal/ai-skills/skills/nodejs-backend@30b3e66d842bfc0f84f572fa57c2d8370b461cf8",
+      "description": "Backend Node.js: arsitektur berlapis, validasi, error, keamanan, observability",
+      "license": "MIT",
+      "category": "backend"
+    },
+    "openapi-spec-generation": {
+      "source": "github:wshobson/agents/plugins/documentation-generation/skills/openapi-spec-generation@e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "description": "Buat dan jaga spesifikasi OpenAPI 3.1 dari kode atau design-first",
+      "license": "MIT",
+      "category": "backend"
     }
   },
   "presets": {
@@ -1062,6 +1110,28 @@
           "expo"
         ]
       }
+    },
+    "nestjs": {
+      "description": "NestJS: struktur, endpoint, auth",
+      "skills": [
+        "nestjs",
+        "nestjs-feature",
+        "nestjs-auth"
+      ],
+      "detect": {
+        "deps": [
+          "@nestjs/core"
+        ]
+      }
+    },
+    "backend-api": {
+      "description": "Desain API: prinsip REST/GraphQL, backend Node.js, spesifikasi OpenAPI",
+      "skills": [
+        "api-and-interface-design",
+        "api-design-principles",
+        "nodejs-backend",
+        "openapi-spec-generation"
+      ]
     }
   }
 }
