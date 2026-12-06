@@ -524,6 +524,11 @@ export async function cmdList(opts: Opts): Promise<void> {
       }
       console.log("");
     }
+
+    console.log(`  ${bold(yellow("Punya skill keren? Atau nemu skill bagus di tempat lain?"))}`);
+    console.log(`  ${dim("Kirim ke repo ini biar orang lain juga bisa pakai:")}`);
+    console.log(`  ${bold(white("https://github.com/itsflaid/SkillStarter"))}`);
+    console.log("");
     return;
   }
 
