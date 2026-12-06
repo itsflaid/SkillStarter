@@ -9,7 +9,8 @@
         "fe",
         "anti-slop",
         "security"
-      ]
+      ],
+      "category": "frontend"
     },
     "code-audit-report": {
       "source": "./skills/code-audit-report",
@@ -17,7 +18,8 @@
       "license": "MIT",
       "tags": [
         "audit"
-      ]
+      ],
+      "category": "audit"
     },
     "conventional-commits": {
       "source": "./skills/conventional-commits",
@@ -25,7 +27,8 @@
       "license": "MIT",
       "tags": [
         "git"
-      ]
+      ],
+      "category": "workflow"
     },
     "frontend-design": {
       "source": "github:anthropics/skills/skills/frontend-design@c82f95bc9d46711013adb11f692bcd915f559ce0",
@@ -34,7 +37,8 @@
       "tags": [
         "fe",
         "design"
-      ]
+      ],
+      "category": "frontend"
     },
     "web-design-guidelines": {
       "source": "github:vercel-labs/agent-skills/skills/web-design-guidelines@5a37a6329fbad3666c3207392a6a7c0110e92efb",
@@ -44,7 +48,8 @@
         "fe",
         "design",
         "review"
-      ]
+      ],
+      "category": "frontend"
     },
     "frontend-ui-engineering": {
       "source": "github:addyosmani/agent-skills/skills/frontend-ui-engineering@57d90c8b288b6d87787e6451f24af6e095ef4488",
@@ -52,7 +57,8 @@
       "license": "MIT",
       "tags": [
         "fe"
-      ]
+      ],
+      "category": "frontend"
     },
     "accessibility-engineering": {
       "source": "github:addyosmani/agent-skills/skills/accessibility-engineering@57d90c8b288b6d87787e6451f24af6e095ef4488",
@@ -61,7 +67,8 @@
       "tags": [
         "fe",
         "a11y"
-      ]
+      ],
+      "category": "frontend"
     },
     "react-best-practices": {
       "source": "github:vercel-labs/agent-skills/skills/react-best-practices@5a37a6329fbad3666c3207392a6a7c0110e92efb",
@@ -72,7 +79,8 @@
         "react",
         "nextjs",
         "perf"
-      ]
+      ],
+      "category": "frontend"
     },
     "supabase-postgres-best-practices": {
       "source": "github:supabase/agent-skills/skills/supabase-postgres-best-practices@c9be0e931b7930f7d02126d04774d904c381e7d7",
@@ -82,7 +90,8 @@
         "backend",
         "postgres",
         "perf"
-      ]
+      ],
+      "category": "backend"
     },
     "neon-postgres": {
       "source": "github:neondatabase/agent-skills/skills/neon-postgres@c8a07aa24151d9bfec2013702360e84607be50e0",
@@ -92,7 +101,8 @@
         "backend",
         "postgres",
         "neon"
-      ]
+      ],
+      "category": "backend"
     },
     "performance-optimization": {
       "source": "github:addyosmani/agent-skills/skills/performance-optimization@57d90c8b288b6d87787e6451f24af6e095ef4488",
@@ -100,7 +110,8 @@
       "license": "MIT",
       "tags": [
         "perf"
-      ]
+      ],
+      "category": "backend"
     },
     "api-and-interface-design": {
       "source": "github:addyosmani/agent-skills/skills/api-and-interface-design@57d90c8b288b6d87787e6451f24af6e095ef4488",
@@ -109,7 +120,8 @@
       "tags": [
         "backend",
         "api"
-      ]
+      ],
+      "category": "backend"
     },
     "security-and-hardening": {
       "source": "github:addyosmani/agent-skills/skills/security-and-hardening@57d90c8b288b6d87787e6451f24af6e095ef4488",
@@ -118,7 +130,8 @@
       "tags": [
         "security",
         "backend"
-      ]
+      ],
+      "category": "security"
     },
     "code-review-and-quality": {
       "source": "github:addyosmani/agent-skills/skills/code-review-and-quality@57d90c8b288b6d87787e6451f24af6e095ef4488",
@@ -127,7 +140,8 @@
       "tags": [
         "audit",
         "review"
-      ]
+      ],
+      "category": "audit"
     },
     "audit-context-building": {
       "source": "github:trailofbits/skills/plugins/audit-context-building/skills/audit-context-building@149d7b21f4067765b82e67029730b42d228ef4b4",
@@ -136,7 +150,8 @@
       "tags": [
         "audit",
         "security"
-      ]
+      ],
+      "category": "audit"
     },
     "differential-review": {
       "source": "github:trailofbits/skills/plugins/differential-review/skills/differential-review@149d7b21f4067765b82e67029730b42d228ef4b4",
@@ -146,7 +161,8 @@
         "audit",
         "security",
         "review"
-      ]
+      ],
+      "category": "audit"
     },
     "sharp-edges": {
       "source": "github:trailofbits/skills/plugins/sharp-edges/skills/sharp-edges@149d7b21f4067765b82e67029730b42d228ef4b4",
@@ -155,7 +171,8 @@
       "tags": [
         "audit",
         "security"
-      ]
+      ],
+      "category": "security"
     },
     "fp-check": {
       "source": "github:trailofbits/skills/plugins/fp-check/skills/fp-check@149d7b21f4067765b82e67029730b42d228ef4b4",
@@ -164,7 +181,8 @@
       "tags": [
         "audit",
         "security"
-      ]
+      ],
+      "category": "audit"
     },
     "variant-analysis": {
       "source": "github:trailofbits/skills/plugins/variant-analysis/skills/variant-analysis@149d7b21f4067765b82e67029730b42d228ef4b4",
@@ -173,7 +191,18 @@
       "tags": [
         "audit",
         "security"
-      ]
+      ],
+      "category": "audit"
+    },
+    "karpathy-guidelines": {
+      "source": "github:swarmclawai/andrej-karpathy-skills/skills/karpathy-guidelines@29b8bc1d0e1905d777b2983343abb058b13c2e54",
+      "description": "Panduan perilaku coding: pikir dulu, jangan asumsi, simpel, perubahan surgical, dan kriteria verifikasi jelas (Karpathy).",
+      "license": "MIT",
+      "tags": [
+        "workflow",
+        "quality"
+      ],
+      "category": "workflow"
     }
   },
   "presets": {

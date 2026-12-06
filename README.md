@@ -24,18 +24,22 @@ npx skillstarter init
 
 ```bash
 skillstarter init                          # interaktif: agent, preset (auto-detect dari package.json), skill
-skillstarter use sveltekit-full            # pasang preset
-skillstarter add anti-slop-secure-web      # pasang skill mentah dari registry
+skillstarter add                           # interaktif: pilih skill (per kategori) / preset, lalu pasang
+skillstarter add anti-slop-secure-web      # pasang skill mentah dari registry (non-interaktif)
+skillstarter add fe-design --preset        # pasang preset (non-interaktif)
 skillstarter add github:owner/repo/skills/foo          # langsung dari GitHub
 skillstarter add owner/repo/skills/foo@a1b2c3d         # shorthand, dipin ke commit
 skillstarter add local:~/dev/skills/wip --link         # symlink, edit sekali semua projek ikut
-skillstarter remove <skill|preset>         # cuma hapus yang tercatat di lockfile
+skillstarter remove                        # interaktif: pilih skill/preset yang mau dihapus
+skillstarter remove <skill|preset>         # hapus langsung (non-interaktif)
 skillstarter sync                          # pasang ulang sesuai lockfile (laptop lain / CI)
 skillstarter update [skill]                # cek versi baru, tampilkan diff, baru apply
 skillstarter list [--available]            # terpasang / isi registry
 skillstarter registry add <nama> <source>  # tambah sumber katalog
 skillstarter publish <folder-skill>        # daftarin skill ke registry.json lokal
 ```
+
+Mode interaktif `add`: `?/?` pindah, `Enter` masuk/konfirmasi, `Space` centang skill/preset, `Esc` kembali.
 
 Flag umum: `-g/--global` (pasang ke home, bukan projek), `-a/--agent claude-code,opencode,codex,agents,dir:<path>`, `--force`, `--no-agents-md`.
 

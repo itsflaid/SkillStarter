@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { Command } from "commander";
-import { cmdAdd, cmdInit, cmdList, cmdPublish, cmdRegistry, cmdRemove, cmdSync, cmdUpdate, cmdUse, type Opts } from "./commands.js";
+import { cmdAdd, cmdInit, cmdList, cmdPublish, cmdRegistry, cmdRemove, cmdSync, cmdUpdate, type Opts } from "./commands.js";
 import { styledHelp } from "./help.js";
 import { banner, ui } from "./ui.js";
 
@@ -44,15 +44,14 @@ program
 
 common(
   program
-    .command("add [skills...]")
-    .description("pasang skill mentah (nama di registry, atau github:owner/repo/path[@ref])")
+    .command("add [items...]")
+    .description("pasang skill/preset (interaktif kalau tanpa argumen)")
     .option("--from <source>", "source langsung, misal owner/repo/skills/foo")
+    .option("--preset", "paksa anggap argumen sebagai nama preset (mode non-interaktif)")
     .option("--link", "symlink ke folder local: (buat skill yang lagi digarap)"),
-).action(run((skills: string[], o: Opts) => cmdAdd(skills, o)));
+).action(run((items: string[], o: Opts) => cmdAdd(items, o)));
 
-common(program.command("use [presets...]").description("pasang preset (kumpulan skill)")).action(run((presets: string[], o: Opts) => cmdUse(presets, o)));
-
-common(program.command("remove <names...>").alias("rm").description("hapus skill atau preset (cuma yang tercatat di lockfile)")).action(
+common(program.command("remove [names...]").alias("rm").description("hapus skill/preset (interaktif kalau tanpa argumen)")).action(
   run((names: string[], o: Opts) => cmdRemove(names, o)),
 );
 

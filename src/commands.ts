@@ -7,6 +7,7 @@ import { readSkillMeta } from "./frontmatter.js";
 import { resolveSha } from "./github.js";
 import { assertSkillDir, installOne, prepare, uninstall, type Ctx, type Plan } from "./install.js";
 import { Catalog, loadRegistry, resolvePreset, type LoadedRegistry, type PresetHit, type SkillHit } from "./registry.js";
+import { pickInteractive } from "./picker.js";
 import { RegistrySchema, idRe, type Lock, type Manifest } from "./schema.js";
 import { deriveId, isDirectSource, normalizeSource, parseSource } from "./source.js";
 import { getScope, readLock, readManifest, writeLock, writeManifest, type Scope } from "./state.js";
@@ -22,13 +23,46 @@ export interface Opts {
   from?: string;
   agentsMd?: boolean;
   available?: boolean;
-  preset?: string;
+  preset?: string | boolean;
   skill?: string;
   registry?: string;
 }
 
-const csv = (s?: string) => (s ? s.split(",").map((x) => x.trim()).filter(Boolean) : []);
+const csv = (s?: string | boolean) => (typeof s === "string" && s ? s.split(",").map((x) => x.trim()).filter(Boolean) : []);
 const idOfRef = (ref: string) => (isDirectSource(ref) ? deriveId(ref) : ref.split("/").pop()!);
+
+const CATEGORY_LABELS: Record<string, string> = {
+  frontend: "Frontend & Desain",
+  backend: "Backend & Database",
+  security: "Keamanan",
+  audit: "Review & Audit",
+  workflow: "Git & Workflow",
+};
+const CATEGORY_ORDER = ["frontend", "backend", "security", "audit", "workflow"];
+
+function groupByCategory<T>(items: T[], getCat: (t: T) => string | undefined): { key: string; label: string; items: T[] }[] {
+  const map = new Map<string, T[]>();
+  for (const item of items) {
+    const k = getCat(item) || "other";
+    if (!map.has(k)) map.set(k, []);
+    map.get(k)!.push(item);
+  }
+  const keys = [...map.keys()].sort((a, b) => {
+    const ia = CATEGORY_ORDER.indexOf(a);
+    const ib = CATEGORY_ORDER.indexOf(b);
+    if (a === "other") return 1;
+    if (b === "other") return -1;
+    if (ia !== -1 && ib !== -1) return ia - ib;
+    if (ia !== -1) return -1;
+    if (ib !== -1) return 1;
+    return a.localeCompare(b);
+  });
+  return keys.map((key) => ({
+    key,
+    label: key === "other" ? "Lainnya" : (CATEGORY_LABELS[key] ?? key),
+    items: map.get(key)!,
+  }));
+}
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -200,53 +234,69 @@ async function applyChanges(scope: Scope, manifest: Manifest, req: Request, opts
 
 /* ----------------------------------------------------------------- commands */
 
+function skillGroupOptions(catalog: Catalog, all: SkillHit[]) {
+  const groups = groupByCategory(all, (h) => h.entry.category);
+  const out: Record<string, { value: string; label: string; hint?: string }[]> = {};
+  for (const g of groups) {
+    out[g.label] = g.items.map((h) => ({
+      value: catalog.isAmbiguous(h.id) ? `${h.reg.name}/${h.id}` : h.id,
+      label: h.id,
+      hint: h.entry.description,
+    }));
+  }
+  return out;
+}
+
 export async function cmdAdd(names: string[], opts: Opts): Promise<void> {
   const scope = getScope(!!opts.global);
   const manifest = await ensureManifest(scope, opts);
+  const catalog = await openCatalog();
   const refs = [...names];
   if (opts.from) {
     const src = normalizeSource(opts.from);
     parseSource(src);
     refs.push(src);
   }
-  let catalog: Catalog | undefined;
-  if (refs.length === 0) {
-    if (!interactive()) throw new Error("Sebutin skill-nya: skillstarter add <skill...>  atau  --from github:owner/repo/path");
-    catalog = await openCatalog();
-    const all = catalog.allSkills();
-    if (all.length === 0) throw new Error("Katalog kosong. Cek registry: skillstarter registry list");
-    const picked = guard(
-      await p.multiselect({
-        message: "Pilih skill",
-        options: all.map((h) => ({ value: catalog!.isAmbiguous(h.id) ? `${h.reg.name}/${h.id}` : h.id, label: h.id, hint: h.entry.description })),
-        required: true,
-      }),
-    );
-    refs.push(...(picked as string[]));
-  }
-  await applyChanges(scope, manifest, { presets: [], skills: refs }, opts, catalog);
-}
 
-export async function cmdUse(names: string[], opts: Opts): Promise<void> {
-  const scope = getScope(!!opts.global);
-  const manifest = await ensureManifest(scope, opts);
-  const catalog = await openCatalog();
-  let refs = names;
+  const req: Request = { presets: [], skills: [] };
+
   if (refs.length === 0) {
-    if (!interactive()) throw new Error("Sebutin preset-nya: skillstarter use <preset...>");
-    const all = catalog.allPresets();
-    if (all.length === 0) throw new Error("Belum ada preset di registry.");
-    const detected = detectPresets(catalog, scope.root).map((h) => `${h.reg.name}/${h.id}`);
-    refs = guard(
-      await p.multiselect({
-        message: "Pilih preset",
-        options: all.map((h) => ({ value: `${h.reg.name}/${h.id}`, label: `${h.reg.name}/${h.id}`, hint: h.preset.description })),
-        initialValues: detected,
-        required: true,
-      }),
-    );
+    if (!interactive()) throw new Error("Sebutin skill/preset-nya: skillstarter add <nama...>  atau  --from github:owner/repo/path");
+    const picked = await pickInteractive(catalog);
+    if (!picked || (picked.skills.length === 0 && picked.presets.length === 0)) {
+      ui.info("Nggak ada yang dipilih.");
+      return;
+    }
+    req.skills = picked.skills;
+    req.presets = picked.presets;
+    await applyChanges(scope, manifest, req, opts, catalog);
+    return;
   }
-  await applyChanges(scope, manifest, { presets: refs, skills: [] }, opts, catalog);
+
+  // non-interaktif: --preset => semua argumen dianggap preset, kalau tidak => skill (fallback ke preset kalau skill nggak ketemu)
+  const asPreset = opts.preset === true;
+  for (const ref of refs) {
+    if (isDirectSource(ref)) {
+      parseSource(ref);
+      req.skills.push(ref);
+      continue;
+    }
+    if (asPreset) {
+      req.presets.push(ref);
+      continue;
+    }
+    const skillHits = catalog.findSkills(ref);
+    const presetHits = catalog.findPresets(ref);
+    if (skillHits.length > 0) {
+      req.skills.push(ref);
+    } else if (presetHits.length > 0) {
+      req.presets.push(ref);
+    } else {
+      throw new Error(`"${ref}" nggak ketemu sebagai skill atau preset. Cek: skillstarter list --available`);
+    }
+  }
+
+  await applyChanges(scope, manifest, req, opts, catalog);
 }
 
 export async function cmdInit(opts: Opts): Promise<void> {
@@ -276,9 +326,9 @@ export async function cmdInit(opts: Opts): Promise<void> {
     const allSkills = catalog.allSkills();
     if (allSkills.length) {
       skills = guard(
-        await p.multiselect({
+        await p.groupMultiselect({
           message: "Skill mentah tambahan (opsional)",
-          options: allSkills.map((h) => ({ value: catalog.isAmbiguous(h.id) ? `${h.reg.name}/${h.id}` : h.id, label: h.id, hint: h.entry.description })),
+          options: skillGroupOptions(catalog, allSkills),
           required: false,
         }),
       );
@@ -298,6 +348,24 @@ export async function cmdRemove(names: string[], opts: Opts): Promise<void> {
   const manifest = requireManifest(scope);
   const lock = readLock(scope);
   const ctx: Ctx = { scope, targets: [], lock, force: !!opts.force };
+
+  if (names.length === 0) {
+    if (!interactive()) throw new Error("Sebutin yang mau dihapus: skillstarter remove <nama...>");
+    const options = [
+      ...manifest.presets.map((p) => ({ value: `preset:${p}`, label: p, hint: "preset" })),
+      ...Object.keys(lock.skills).map((id) => ({ value: `skill:${id}`, label: id, hint: lock.skills[id].via.join(", ") || "skill" })),
+    ];
+    if (options.length === 0) {
+      ui.info("Nggak ada skill/preset yang terpasang.");
+      return;
+    }
+    const picked = guard(await p.multiselect({
+      message: "Pilih yang mau dihapus",
+      options,
+      required: true,
+    })) as string[];
+    names.push(...picked.map((v) => v.replace(/^(preset|skill):/, "")));
+  }
 
   const drop = (id: string, restoreVia: string[]) => {
     try {
@@ -327,7 +395,7 @@ export async function cmdRemove(names: string[], opts: Opts): Promise<void> {
     const ref = manifest.skills.find((r) => r === name || idOfRef(r) === name);
     const id = ref ? idOfRef(ref) : name;
     const e = lock.skills[id];
-    if (!ref && !e) throw new Error(`"${name}" nggak ada di manifest maupun lock.`);
+    if (!ref && !e) { ui.warn(`"${name}" sudah nggak ada, dilewati.`); continue; }
     manifest.skills = manifest.skills.filter((r) => r !== ref);
     if (e) {
       const before = e.via;
@@ -423,6 +491,7 @@ export async function cmdList(opts: Opts): Promise<void> {
   const red = (t: string) => `[31m${t}[0m`;
   const bold = (t: string) => `[1m${t}[0m`;
   const white = (t: string) => `[37m${t}[0m`;
+  const yellow = (t: string) => `[33m${t}[0m`;
 
   if (opts.available) {
     const catalog = await openCatalog();
@@ -434,16 +503,20 @@ export async function cmdList(opts: Opts): Promise<void> {
 
       console.log("");
       console.log(`  ${bold(red(`[${r.name}]`))} ${dim(r.source)}`);
-      console.log(`  ${dim("─".repeat(60))}`);
+      console.log(`  ${dim("·".repeat(60))}`);
 
       console.log(`  ${bold(red("Skills"))} ${dim(`(${skills.length})`)}`);
-      for (const [id, s] of skills) {
-        const lic = s.license ? dim(` [${s.license}]`) : "";
-        const desc = s.description ? dim(`  ${s.description}`) : "";
-        console.log(`    ${white(id.padEnd(skillPad))}${lic}${desc}`);
+      const groups = groupByCategory(skills, ([, s]) => s.category);
+      for (const g of groups) {
+        console.log(`    ${yellow(`${g.label} (${g.items.length})`)}`);
+        for (const [id, s] of g.items) {
+          const lic = s.license ? dim(` [${s.license}]`) : "";
+          const desc = s.description ? dim(`  ${s.description}`) : "";
+          console.log(`      ${white(id.padEnd(skillPad))}${lic}${desc}`);
+        }
+        console.log("");
       }
 
-      console.log("");
       console.log(`  ${bold(red("Presets"))} ${dim(`(${presets.length})`)}`);
       for (const h of presets) {
         const desc = h.preset.description ? dim(`  ${h.preset.description}`) : "";
@@ -524,7 +597,8 @@ export async function cmdPublish(dir: string, opts: Opts): Promise<void> {
   RegistrySchema.parse(raw);
   const skills = (raw.skills ??= {}) as Record<string, unknown>;
   const existed = id in skills;
-  skills[id] = { source: `./${rel}`, description: meta.description };
+  const prev = existed && typeof skills[id] === "object" && skills[id] ? (skills[id] as Record<string, unknown>) : {};
+  skills[id] = { ...prev, source: `./${rel}`, description: meta.description };
   writeJson(regFile, raw);
   ui.ok(`${existed ? "Diperbarui" : "Ditambah"}: ${id} → ${regFile}`);
   ui.info("Tinggal git add, commit, push. Skill orang lain bisa dipasang lewat: skillstarter registry add <nama> github:<owner>/<repo>");

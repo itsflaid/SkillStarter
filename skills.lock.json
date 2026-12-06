@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "notes": {},
+  "skills": {
+    "conventional-commits": {
+      "source": "github:itsflaid/SkillStarter/registry/skills/conventional-commits",
+      "sha": "da269c68a4927aef0b7096075b652bed701dd3fc",
+      "hash": "sha256-6add8a2b3224333ab05c0da89de9528e212d6b36c0ac6726fa7d43caf275d565",
+      "via": [
+        "manual"
+      ],
+      "installedTo": [
+        ".opencode/skills/conventional-commits"
+      ]
+    },
+    "karpathy-guidelines": {
+      "source": "github:swarmclawai/andrej-karpathy-skills/skills/karpathy-guidelines@29b8bc1d0e1905d777b2983343abb058b13c2e54",
+      "sha": "29b8bc1d0e1905d777b2983343abb058b13c2e54",
+      "hash": "sha256-601f0638152a834794481f0d14aaa1ff716acccc9a3a6ab7d0e8658d2582b9e7",
+      "via": [
+        "manual"
+      ],
+      "installedTo": [
+        ".opencode/skills/karpathy-guidelines"
+      ]
+    }
+  }
+}

@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { parseAgents, targetDirs } from "../src/agents.js";
-import { cmdAdd, cmdRemove, cmdSync, cmdUse } from "../src/commands.js";
+import { cmdAdd, cmdRemove, cmdSync } from "../src/commands.js";
 import { Catalog, loadRegistry, resolvePreset } from "../src/registry.js";
 import { RegistrySchema } from "../src/schema.js";
 import { deriveId, normalizeSource, parseSource, sourceKey } from "../src/source.js";
@@ -86,7 +86,7 @@ describe("install flow (registry local)", () => {
   const exists = (...p: string[]) => fs.existsSync(path.join(proj, ...p));
 
   it("use preset → copy folder utuh (termasuk references/) ke tiap agent, tulis lock + AGENTS.md", async () => {
-    await cmdUse(["sveltekit-full"], { agent: "claude-code,opencode" });
+    await cmdAdd(["sveltekit-full"], { agent: "claude-code,opencode", preset: true });
     expect(exists(".claude/skills/anti-slop-secure-web/references/checklist.md")).toBe(true);
     expect(exists(".opencode/skills/conventional-commits/SKILL.md")).toBe(true);
     const lock = JSON.parse(read("skills.lock.json"));
@@ -133,7 +133,7 @@ describe("install flow (registry local)", () => {
   });
 
   it("hapus preset: skill yang masih dipakai manual tetap ada", async () => {
-    await cmdUse(["web-secure"], { agent: "claude-code" });
+    await cmdAdd(["web-secure"], { agent: "claude-code", preset: true });
     await cmdAdd(["anti-slop-secure-web"], {});
     await cmdRemove(["web-secure"], {});
     expect(exists(".claude/skills/anti-slop-secure-web/SKILL.md")).toBe(true);

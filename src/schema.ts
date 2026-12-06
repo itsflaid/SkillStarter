@@ -22,6 +22,7 @@ const RegistrySkillSchema = z.object({
   description: z.string().optional(),
   tags: z.array(z.string()).default([]),
   license: z.string().optional(),
+  category: z.string().optional(),
 });
 export type RegistrySkill = z.infer<typeof RegistrySkillSchema>;
 
