@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/skillstarter.svg)](https://www.npmjs.com/package/skillstarter)
 [![npm license](https://img.shields.io/npm/l/skillstarter.svg)](LICENSE)
-[![node](https://img.shields.io/badge/node-%3E%3D20-339933?logo=nodedotjs&logoColor=white)](package.json)
+[![node](https://img.shields.io/badge/node-%3E%3D22-339933?logo=nodedotjs&logoColor=white)](package.json)
 
 Package manager buat **skill agent** (`SKILL.md` + folder pendukungnya). Pilih skill mentah atau **preset** (gabungan beberapa skill), dan otomatis terpasang ke projek buat Claude Code, OpenCode, Codex, atau folder custom.
 

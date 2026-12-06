@@ -52,8 +52,8 @@ export type LockEntry = z.infer<typeof LockEntrySchema>;
 
 export const LockSchema = z.object({
   version: z.literal(1).default(1),
-  notes: z.record(z.string()).default({}),
-  skills: z.record(LockEntrySchema).default({}),
+  notes: z.record(z.string(), z.string()).default({}),
+  skills: z.record(z.string(), LockEntrySchema).default({}),
 });
 export type Lock = z.infer<typeof LockSchema>;
 
@@ -62,7 +62,7 @@ export const ConfigSchema = z.object({
     .array(z.object({ name: z.string().regex(idRe), source: z.string() }))
     .default([{ name: "flaid", source: "github:itsflaid/SkillStarter/registry" }]),
   agentDirs: z
-    .record(z.object({ project: z.string(), global: z.string() }))
+    .record(z.string(), z.object({ project: z.string(), global: z.string() }))
     .default({}),
 });
 export type Config = z.infer<typeof ConfigSchema>;

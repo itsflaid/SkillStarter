@@ -3,7 +3,6 @@ import os from "node:os";
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { Readable } from "node:stream";
-import { pipeline } from "node:stream/promises";
 import { promisify } from "node:util";
 import * as tar from "tar";
 import { MAX_BYTES, MAX_FILES, copyDir } from "./util.js";
@@ -81,28 +80,26 @@ export async function fetchGithubDir(owner: string, repo: string, sha: string, s
     let bytes = 0;
     let overflow = false;
     const prefix = subpath ? `${subpath}/` : "";
-    await pipeline(
-      Readable.fromWeb(res.body as never),
-      tar.x({
-        cwd: tmp,
-        strip: 1,
-        filter: (p, entry) => {
-          const type = (entry as { type?: string }).type;
-          if (type !== "File" && type !== "Directory") return false; // buang symlink, hardlink, dll
-          const rel = p.split("/").slice(1).join("/");
-          if (subpath && rel !== subpath && !rel.startsWith(prefix)) return false;
-          if (type === "File") {
-            files++;
-            bytes += (entry as { size?: number }).size ?? 0;
-            if (files > MAX_FILES || bytes > MAX_BYTES) {
-              overflow = true;
-              return false;
-            }
+    await tar.x({
+      cwd: tmp,
+      strip: 1,
+      input: Readable.fromWeb(res.body as never),
+      filter: (p, entry) => {
+        const type = (entry as { type?: string }).type;
+        if (type !== "File" && type !== "Directory") return false; // buang symlink, hardlink, dll
+        const rel = p.split("/").slice(1).join("/");
+        if (subpath && rel !== subpath && !rel.startsWith(prefix)) return false;
+        if (type === "File") {
+          files++;
+          bytes += (entry as { size?: number }).size ?? 0;
+          if (files > MAX_FILES || bytes > MAX_BYTES) {
+            overflow = true;
+            return false;
           }
-          return true;
-        },
-      }),
-    );
+        }
+        return true;
+      },
+    });
     if (overflow) throw new Error(`Folder ${subpath || "/"} di ${owner}/${repo} kegedean atau kebanyakan file (batas 20MB / 2000 file).`);
     const src = path.join(tmp, subpath);
     if (!fs.existsSync(src) || !fs.statSync(src).isDirectory()) {

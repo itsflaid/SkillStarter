@@ -16,7 +16,7 @@ Di bawah ini langkah untuk opsi 1.
 ## Prasyarat
 
 - Git
-- Node.js >= 20
+- Node.js >= 22
 - npm
 - Akun GitHub (untuk fork & PR)
 
