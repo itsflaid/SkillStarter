@@ -203,6 +203,38 @@
         "quality"
       ],
       "category": "workflow"
+    },
+    "anti-slop-comments": {
+      "source": "./skills/anti-slop-comments",
+      "description": "Aturan komentar yang berguna: jelasin kenapa, hapus yang cuma ulang kode/AI slop.",
+      "license": "MIT",
+      "tags": [
+        "workflow",
+        "quality",
+        "comments"
+      ],
+      "category": "workflow"
+    },
+    "clean-code": {
+      "source": "./skills/clean-code",
+      "description": "Tulis/refactor kode rapi: naming jelas, fungsi kecil, sedikit nesting, mudah diubah.",
+      "license": "MIT",
+      "tags": [
+        "workflow",
+        "quality",
+        "refactor"
+      ],
+      "category": "workflow"
+    },
+    "stay-in-scope": {
+      "source": "./skills/stay-in-scope",
+      "description": "Agar agent cuma ubah sesuai permintaan, tanya dulu kalau di luar scope (hindari perubahan liar).",
+      "license": "MIT",
+      "tags": [
+        "workflow",
+        "agent"
+      ],
+      "category": "workflow"
     }
   },
   "presets": {

@@ -8,6 +8,9 @@
     "github:swarmclawai/andrej-karpathy-skills/skills/karpathy-guidelines@29b8bc1d0e1905d777b2983343abb058b13c2e54",
     "anti-slop-secure-web",
     "karpathy-guidelines",
-    "sharp-edges"
+    "sharp-edges",
+    "anti-slop-comments",
+    "clean-code",
+    "stay-in-scope"
   ]
 }

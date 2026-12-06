@@ -45,6 +45,39 @@
       "installedTo": [
         ".opencode/skills/sharp-edges"
       ]
+    },
+    "anti-slop-comments": {
+      "source": "github:itsflaid/SkillStarter/registry/skills/anti-slop-comments",
+      "sha": "8169d79b60d9f06d86f32d8d6ef15aa2751d6ce5",
+      "hash": "sha256-750dcd565f0ea636d74704cb6a339a99c5eee0d6bb064a82bbdeed2ffb68fab4",
+      "via": [
+        "manual"
+      ],
+      "installedTo": [
+        ".opencode/skills/anti-slop-comments"
+      ]
+    },
+    "clean-code": {
+      "source": "github:itsflaid/SkillStarter/registry/skills/clean-code",
+      "sha": "8169d79b60d9f06d86f32d8d6ef15aa2751d6ce5",
+      "hash": "sha256-1d08c70fb2ec2e10ff020256a390f425271b1735e0c6acf0d92adbcb7739c545",
+      "via": [
+        "manual"
+      ],
+      "installedTo": [
+        ".opencode/skills/clean-code"
+      ]
+    },
+    "stay-in-scope": {
+      "source": "github:itsflaid/SkillStarter/registry/skills/stay-in-scope",
+      "sha": "8169d79b60d9f06d86f32d8d6ef15aa2751d6ce5",
+      "hash": "sha256-ac35e73c5ac5998ca0800866362fd3447332d2dee94c89138472e71c1eb75836",
+      "via": [
+        "manual"
+      ],
+      "installedTo": [
+        ".opencode/skills/stay-in-scope"
+      ]
     }
   }
 }
