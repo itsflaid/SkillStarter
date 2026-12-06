@@ -204,6 +204,36 @@
       ],
       "category": "workflow"
     },
+    "interview-me": {
+      "source": "github:addyosmani/agent-skills/skills/interview-me@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "description": "Wawancara satu-pertanyaan-satu-jawaban untuk menggali kebutuhan asli sebelum coding.",
+      "license": "MIT",
+      "tags": [
+        "workflow",
+        "planning"
+      ],
+      "category": "workflow"
+    },
+    "spec-driven-development": {
+      "source": "github:addyosmani/agent-skills/skills/spec-driven-development@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "description": "Tulis PRD/spek sebelum kode: tujuan, perintah, struktur, gaya, test, dan batasan.",
+      "license": "MIT",
+      "tags": [
+        "workflow",
+        "spec"
+      ],
+      "category": "workflow"
+    },
+    "source-driven-development": {
+      "source": "github:addyosmani/agent-skills/skills/source-driven-development@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "description": "Keputusan framework/library berlandaskan dokumentasi resmi, diverifikasi dan dicantumkan sumbernya.",
+      "license": "MIT",
+      "tags": [
+        "workflow",
+        "docs"
+      ],
+      "category": "workflow"
+    },
     "anti-slop-comments": {
       "source": "./skills/anti-slop-comments",
       "description": "Aturan komentar yang berguna: jelasin kenapa, hapus yang cuma ulang kode/AI slop.",

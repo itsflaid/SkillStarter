@@ -66,7 +66,7 @@ function groupByCategory<T>(items: T[], getCat: (t: T) => string | undefined): {
 
 /* ------------------------------------------------------------------ helpers */
 
-async function openCatalog(): Promise<Catalog> {
+async function openCatalog(cwdRoot?: string): Promise<Catalog> {
   const regs: LoadedRegistry[] = [];
   for (const r of loadConfig().registries) {
     try {
@@ -75,6 +75,20 @@ async function openCatalog(): Promise<Catalog> {
       regs.push(l);
     } catch (e) {
       ui.warn((e as Error).message);
+    }
+  }
+  // Auto-include local registry in project if present
+  const root = cwdRoot ?? process.cwd();
+  const candidates = [path.join(root, "registry", "registry.json"), path.join(root, "registry.json")];
+  for (const p of candidates) {
+    if (lexists(p)) {
+      try {
+        const l = await loadRegistry("local", p);
+        regs.push(l);
+        break; // use first found
+      } catch (e) {
+        // ignore
+      }
     }
   }
   return new Catalog(regs);
@@ -167,7 +181,7 @@ async function applyChanges(scope: Scope, manifest: Manifest, req: Request, opts
   const cfg = loadConfig();
   const lock = readLock(scope);
   const plans = new Map<string, Plan>();
-  const getCatalog = async () => (catalog ??= await openCatalog());
+  const getCatalog = async () => (catalog ??= await openCatalog(scope.root));
 
   for (const ref of req.skills) {
     if (isDirectSource(ref)) {
@@ -250,7 +264,7 @@ function skillGroupOptions(catalog: Catalog, all: SkillHit[]) {
 export async function cmdAdd(names: string[], opts: Opts): Promise<void> {
   const scope = getScope(!!opts.global);
   const manifest = await ensureManifest(scope, opts);
-  const catalog = await openCatalog();
+  const catalog = await openCatalog(scope.root);
   const refs = [...names];
   if (opts.from) {
     const src = normalizeSource(opts.from);
@@ -305,7 +319,7 @@ export async function cmdInit(opts: Opts): Promise<void> {
   ui.intro("skillstarter");
   if (readManifest(scope)) ui.warn("skills.json udah ada, aku lanjut nambahin ke situ.");
   const manifest = await ensureManifest(scope, opts);
-  const catalog = await openCatalog();
+  const catalog = await openCatalog(scope.root);
 
   let presets = csv(opts.preset);
   let skills = csv(opts.skill);
@@ -414,7 +428,7 @@ export async function cmdSync(opts: Opts): Promise<void> {
   const lock = readLock(scope);
   const skills = manifest.skills.filter((r) => !lock.skills[idOfRef(r)]?.via.includes("manual"));
   const presets = manifest.presets.filter((k) => !Object.values(lock.skills).some((e) => e.via.includes(`preset:${k}`)));
-  await applyChanges(scope, manifest, { skills, presets }, opts);
+  await applyChanges(scope, manifest, { skills, presets }, opts, await openCatalog(scope.root));
 }
 
 function summarizeDiff(oldDir: string, newDir: string): string[] {

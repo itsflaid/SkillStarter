@@ -2,6 +2,17 @@
   "version": 1,
   "notes": {},
   "skills": {
+    "anti-slop-comments": {
+      "source": "github:itsflaid/SkillStarter/registry/skills/anti-slop-comments",
+      "sha": "8169d79b60d9f06d86f32d8d6ef15aa2751d6ce5",
+      "hash": "sha256-750dcd565f0ea636d74704cb6a339a99c5eee0d6bb064a82bbdeed2ffb68fab4",
+      "via": [
+        "manual"
+      ],
+      "installedTo": [
+        ".opencode/skills/anti-slop-comments"
+      ]
+    },
     "anti-slop-secure-web": {
       "source": "github:itsflaid/SkillStarter/registry/skills/anti-slop-secure-web",
       "sha": "536c3d6cfa0526cae2886ba45fa83359ab79a267",
@@ -11,6 +22,39 @@
       ],
       "installedTo": [
         ".opencode/skills/anti-slop-secure-web"
+      ]
+    },
+    "api-and-interface-design": {
+      "source": "github:addyosmani/agent-skills/skills/api-and-interface-design@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "hash": "sha256-ad7a6fbcb05660920ec6999a8a2117a4419427d4e7b06e69f6cc2d19bcfc1c87",
+      "via": [
+        "manual"
+      ],
+      "installedTo": [
+        ".opencode/skills/api-and-interface-design"
+      ]
+    },
+    "clean-code": {
+      "source": "github:itsflaid/SkillStarter/registry/skills/clean-code",
+      "sha": "8169d79b60d9f06d86f32d8d6ef15aa2751d6ce5",
+      "hash": "sha256-1d08c70fb2ec2e10ff020256a390f425271b1735e0c6acf0d92adbcb7739c545",
+      "via": [
+        "manual"
+      ],
+      "installedTo": [
+        ".opencode/skills/clean-code"
+      ]
+    },
+    "code-review-and-quality": {
+      "source": "github:addyosmani/agent-skills/skills/code-review-and-quality@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "hash": "sha256-da633ce4d9e0e1d2554f70160655678fcbecdf994a2bde48529803a2bb55a779",
+      "via": [
+        "manual"
+      ],
+      "installedTo": [
+        ".opencode/skills/code-review-and-quality"
       ]
     },
     "conventional-commits": {
@@ -24,6 +68,17 @@
         ".opencode/skills/conventional-commits"
       ]
     },
+    "interview-me": {
+      "source": "github:addyosmani/agent-skills/skills/interview-me@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "hash": "sha256-0467dcf536b9de4694d8c089c8820242d7ec34c9cef5d2053b4c7bb6df8a8c97",
+      "via": [
+        "manual"
+      ],
+      "installedTo": [
+        ".opencode/skills/interview-me"
+      ]
+    },
     "karpathy-guidelines": {
       "source": "github:swarmclawai/andrej-karpathy-skills/skills/karpathy-guidelines@29b8bc1d0e1905d777b2983343abb058b13c2e54",
       "sha": "29b8bc1d0e1905d777b2983343abb058b13c2e54",
@@ -33,6 +88,28 @@
       ],
       "installedTo": [
         ".opencode/skills/karpathy-guidelines"
+      ]
+    },
+    "performance-optimization": {
+      "source": "github:addyosmani/agent-skills/skills/performance-optimization@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "hash": "sha256-feb84c42220a307a76faaf85a366bcca6c2600d4ef6ab5e0ff027cc3ce95f5e5",
+      "via": [
+        "manual"
+      ],
+      "installedTo": [
+        ".opencode/skills/performance-optimization"
+      ]
+    },
+    "security-and-hardening": {
+      "source": "github:addyosmani/agent-skills/skills/security-and-hardening@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "hash": "sha256-13770752b8d028e7b822ec00056e93691805067643c229dbd85a0f1853fdf904",
+      "via": [
+        "manual"
+      ],
+      "installedTo": [
+        ".opencode/skills/security-and-hardening"
       ]
     },
     "sharp-edges": {
@@ -46,26 +123,26 @@
         ".opencode/skills/sharp-edges"
       ]
     },
-    "anti-slop-comments": {
-      "source": "github:itsflaid/SkillStarter/registry/skills/anti-slop-comments",
-      "sha": "8169d79b60d9f06d86f32d8d6ef15aa2751d6ce5",
-      "hash": "sha256-750dcd565f0ea636d74704cb6a339a99c5eee0d6bb064a82bbdeed2ffb68fab4",
+    "source-driven-development": {
+      "source": "github:addyosmani/agent-skills/skills/source-driven-development@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "hash": "sha256-c03e9c56923dfab0edbe62ae999d2da7923e278432b734601ad5c105776cd84b",
       "via": [
         "manual"
       ],
       "installedTo": [
-        ".opencode/skills/anti-slop-comments"
+        ".opencode/skills/source-driven-development"
       ]
     },
-    "clean-code": {
-      "source": "github:itsflaid/SkillStarter/registry/skills/clean-code",
-      "sha": "8169d79b60d9f06d86f32d8d6ef15aa2751d6ce5",
-      "hash": "sha256-1d08c70fb2ec2e10ff020256a390f425271b1735e0c6acf0d92adbcb7739c545",
+    "spec-driven-development": {
+      "source": "github:addyosmani/agent-skills/skills/spec-driven-development@57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "sha": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "hash": "sha256-a8fcc720cab2216e5da289c79b8f3997da5a0a88843cfe7a1c367355526e3e0a",
       "via": [
         "manual"
       ],
       "installedTo": [
-        ".opencode/skills/clean-code"
+        ".opencode/skills/spec-driven-development"
       ]
     },
     "stay-in-scope": {

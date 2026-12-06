@@ -11,6 +11,13 @@
     "sharp-edges",
     "anti-slop-comments",
     "clean-code",
-    "stay-in-scope"
+    "stay-in-scope",
+    "local/interview-me",
+    "local/spec-driven-development",
+    "local/source-driven-development",
+    "local/api-and-interface-design",
+    "local/code-review-and-quality",
+    "local/security-and-hardening",
+    "local/performance-optimization"
   ]
 }
