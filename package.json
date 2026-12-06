@@ -1,6 +1,6 @@
 {
   "name": "skillstarter",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Package manager buat skill agent: pilih skill mentah atau preset, otomatis terpasang ke projek (Claude Code, OpenCode, Codex, dll).",
   "type": "module",
   "bin": {
