@@ -80,7 +80,7 @@
         "nextjs",
         "perf"
       ],
-      "category": "frontend"
+      "category": "framework"
     },
     "supabase-postgres-best-practices": {
       "source": "github:supabase/agent-skills/skills/supabase-postgres-best-practices@c9be0e931b7930f7d02126d04774d904c381e7d7",
@@ -91,7 +91,7 @@
         "postgres",
         "perf"
       ],
-      "category": "backend"
+      "category": "database"
     },
     "neon-postgres": {
       "source": "github:neondatabase/agent-skills/skills/neon-postgres@c8a07aa24151d9bfec2013702360e84607be50e0",
@@ -102,7 +102,7 @@
         "postgres",
         "neon"
       ],
-      "category": "backend"
+      "category": "database"
     },
     "performance-optimization": {
       "source": "github:addyosmani/agent-skills/skills/performance-optimization@57d90c8b288b6d87787e6451f24af6e095ef4488",
@@ -265,6 +265,516 @@
         "agent"
       ],
       "category": "workflow"
+    },
+    "composition-patterns": {
+      "source": "github:vercel-labs/agent-skills/skills/composition-patterns@5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "description": "Pola komposisi komponen React yang scalable, bukan tumpukan boolean prop",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "react-view-transitions": {
+      "source": "github:vercel-labs/agent-skills/skills/react-view-transitions@5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "description": "Transisi halaman dan elemen pakai View Transition API di React",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "react-native-skills": {
+      "source": "github:vercel-labs/agent-skills/skills/react-native-skills@5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "description": "Best practice React Native dan Expo untuk app mobile yang ngebut",
+      "license": "MIT",
+      "category": "mobile"
+    },
+    "next-performance": {
+      "source": "github:vercel/next.js/skills/next-performance@ca9ff35a686287efae6da7cda477239f1a14cdff",
+      "description": "Optimasi performa Next.js dari tim Next.js",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "next-bundle-optimizer": {
+      "source": "github:vercel/next.js/skills/next-bundle-optimizer@ca9ff35a686287efae6da7cda477239f1a14cdff",
+      "description": "Kecilkan bundle Next.js: analisis dan pangkas dependency berat",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "next-dev-loop": {
+      "source": "github:vercel/next.js/skills/next-dev-loop@ca9ff35a686287efae6da7cda477239f1a14cdff",
+      "description": "Verifikasi perubahan Next.js lewat dev loop (error, route, hasil render)",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "next-cache-components-optimizer": {
+      "source": "github:vercel/next.js/skills/next-cache-components-optimizer@ca9ff35a686287efae6da7cda477239f1a14cdff",
+      "description": "Optimasi Cache Components di Next.js",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "svelte-core-bestpractices": {
+      "source": "github:sveltejs/ai-tools/tools/skills/svelte-core-bestpractices@5c3ad9bac30f332e3e539d0a36a2c7822c44def2",
+      "description": "Tulis Svelte 5 yang cepat, kokoh, dan modern",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "svelte-code-writer": {
+      "source": "github:sveltejs/ai-tools/tools/skills/svelte-code-writer@5c3ad9bac30f332e3e539d0a36a2c7822c44def2",
+      "description": "Tool CLI buat cari dokumentasi Svelte 5 dan analisis kode komponen",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "vue-best-practices": {
+      "source": "github:vuejs-ai/skills/skills/vue-best-practices@198f0cd8f7f9c0a3d9b566ccc16de6677519ee78",
+      "description": "Vue 3: Composition API, script setup, TypeScript",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "vue-router-best-practices": {
+      "source": "github:vuejs-ai/skills/skills/vue-router-best-practices@198f0cd8f7f9c0a3d9b566ccc16de6677519ee78",
+      "description": "Vue Router 4: guard navigasi, params, lifecycle",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "vue-pinia-best-practices": {
+      "source": "github:vuejs-ai/skills/skills/vue-pinia-best-practices@198f0cd8f7f9c0a3d9b566ccc16de6677519ee78",
+      "description": "Pinia: pola store dan reaktivitas",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "vue-testing-best-practices": {
+      "source": "github:vuejs-ai/skills/skills/vue-testing-best-practices@198f0cd8f7f9c0a3d9b566ccc16de6677519ee78",
+      "description": "Testing Vue: Vitest, Vue Test Utils, mocking",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "vue": {
+      "source": "github:antfu/skills/skills/vue@891e3274dce6202665d6ad8bf5c5e629c102f31f",
+      "description": "Vue 3: Composition API, macro script setup, sistem reaktivitas",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "nuxt": {
+      "source": "github:antfu/skills/skills/nuxt@891e3274dce6202665d6ad8bf5c5e629c102f31f",
+      "description": "Nuxt: SSR, auto-import, routing berbasis file",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "vite": {
+      "source": "github:antfu/skills/skills/vite@891e3274dce6202665d6ad8bf5c5e629c102f31f",
+      "description": "Vite: konfigurasi, plugin API, SSR, migrasi Vite 8",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "nuxt-ui": {
+      "source": "github:nuxt/ui/skills/nuxt-ui@7f9a7f96a1ce3ecb9c9dda80223c3cccde7ba788",
+      "description": "Nuxt UI v4: 125+ komponen Vue aksesibel dengan tema Tailwind",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "angular-developer": {
+      "source": "github:angular/skills/angular-developer@328f35b2343f7f5fd1fc5a623c976de2a1ca4e79",
+      "description": "Kode dan arsitektur Angular: komponen, signals, service, HTTP",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "angular-new-app": {
+      "source": "github:angular/skills/angular-new-app@328f35b2343f7f5fd1fc5a623c976de2a1ca4e79",
+      "description": "Bikin aplikasi Angular baru lewat Angular CLI",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "react-router-framework-mode": {
+      "source": "github:remix-run/agent-skills/skills/react-router-framework-mode@33578aae4aa36a90c9f8f602105a1ccb0f4efe45",
+      "description": "React Router framework mode: route, loader, action",
+      "license": "MIT",
+      "category": "framework"
+    },
+    "gsap-core": {
+      "source": "github:greensock/gsap-skills/skills/gsap-core@aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "description": "GSAP resmi: API inti (to, from, fromTo), easing, stagger",
+      "license": "MIT",
+      "category": "library"
+    },
+    "gsap-timeline": {
+      "source": "github:greensock/gsap-skills/skills/gsap-timeline@aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "description": "GSAP resmi: timeline, posisi, nesting, kontrol playback",
+      "license": "MIT",
+      "category": "library"
+    },
+    "gsap-scrolltrigger": {
+      "source": "github:greensock/gsap-skills/skills/gsap-scrolltrigger@aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "description": "GSAP resmi: ScrollTrigger, pin, scrub, animasi berbasis scroll",
+      "license": "MIT",
+      "category": "library"
+    },
+    "gsap-plugins": {
+      "source": "github:greensock/gsap-skills/skills/gsap-plugins@aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "description": "GSAP resmi: plugin (ScrollSmoother, Flip, Draggable, dll)",
+      "license": "MIT",
+      "category": "library"
+    },
+    "gsap-utils": {
+      "source": "github:greensock/gsap-skills/skills/gsap-utils@aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "description": "GSAP resmi: gsap.utils (clamp, mapRange, snap, wrap, dst)",
+      "license": "MIT",
+      "category": "library"
+    },
+    "gsap-react": {
+      "source": "github:greensock/gsap-skills/skills/gsap-react@aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "description": "GSAP resmi: useGSAP, ref, gsap.context, cleanup di React",
+      "license": "MIT",
+      "category": "library"
+    },
+    "gsap-performance": {
+      "source": "github:greensock/gsap-skills/skills/gsap-performance@aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "description": "GSAP resmi: animasi mulus, hindari layout thrashing",
+      "license": "MIT",
+      "category": "library"
+    },
+    "gsap-frameworks": {
+      "source": "github:greensock/gsap-skills/skills/gsap-frameworks@aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "description": "GSAP resmi: Vue, Svelte, dan framework non-React",
+      "license": "MIT",
+      "category": "library"
+    },
+    "threejs-fundamentals": {
+      "source": "github:CloudAI-X/threejs-skills/skills/threejs-fundamentals@0e181866f095b5f06d005133876e926515390d95",
+      "description": "Three.js dasar: scene, kamera, renderer, animation loop",
+      "license": "MIT",
+      "category": "library"
+    },
+    "threejs-animation": {
+      "source": "github:CloudAI-X/threejs-skills/skills/threejs-animation@0e181866f095b5f06d005133876e926515390d95",
+      "description": "Three.js: animasi keyframe, skeletal, morph target",
+      "license": "MIT",
+      "category": "library"
+    },
+    "threejs-shaders": {
+      "source": "github:CloudAI-X/threejs-skills/skills/threejs-shaders@0e181866f095b5f06d005133876e926515390d95",
+      "description": "Three.js: shader GLSL kustom, uniform, varying",
+      "license": "MIT",
+      "category": "library"
+    },
+    "threejs-materials": {
+      "source": "github:CloudAI-X/threejs-skills/skills/threejs-materials@0e181866f095b5f06d005133876e926515390d95",
+      "description": "Three.js: pilih dan atur material (PBR, toon, unlit)",
+      "license": "MIT",
+      "category": "library"
+    },
+    "threejs-lighting": {
+      "source": "github:CloudAI-X/threejs-skills/skills/threejs-lighting@0e181866f095b5f06d005133876e926515390d95",
+      "description": "Three.js: jenis cahaya, bayangan, HDR environment",
+      "license": "MIT",
+      "category": "library"
+    },
+    "threejs-interaction": {
+      "source": "github:CloudAI-X/threejs-skills/skills/threejs-interaction@0e181866f095b5f06d005133876e926515390d95",
+      "description": "Three.js: raycasting, kontrol kamera, drag, hover",
+      "license": "MIT",
+      "category": "library"
+    },
+    "threejs-performance": {
+      "source": "github:CloudAI-X/threejs-skills/skills/threejs-performance@0e181866f095b5f06d005133876e926515390d95",
+      "description": "Three.js: ukur dan percepat render, kurangi draw call",
+      "license": "MIT",
+      "category": "library"
+    },
+    "threejs-react-three-fiber": {
+      "source": "github:CloudAI-X/threejs-skills/skills/threejs-react-three-fiber@0e181866f095b5f06d005133876e926515390d95",
+      "description": "React Three Fiber + drei: scene Three.js sebagai JSX",
+      "license": "MIT",
+      "category": "library"
+    },
+    "r3f-best-practices": {
+      "source": "github:emalorenzo/three-agent-skills/skills/r3f-best-practices@f950f95ae3b13581546e6d6d8b2f88a08eb3e577",
+      "description": "Best practice React Three Fiber dan ekosistem Poimandres",
+      "license": "MIT",
+      "category": "library"
+    },
+    "three-best-practices": {
+      "source": "github:emalorenzo/three-agent-skills/skills/three-best-practices@f950f95ae3b13581546e6d6d8b2f88a08eb3e577",
+      "description": "Best practice dan optimasi performa Three.js",
+      "license": "MIT",
+      "category": "library"
+    },
+    "framer-motion-animator": {
+      "source": "github:patricio0312rev/skills/frontend/framer-motion-animator@79ea6af485698b31060b63f0066f712560757b29",
+      "description": "Framer Motion: transisi halaman, gestur, micro-interaction",
+      "license": "MIT",
+      "category": "library"
+    },
+    "shadcn": {
+      "source": "github:shadcn-ui/ui/skills/shadcn@e4734c7c1a09272e5fad0713cee2b35979eedad4",
+      "description": "shadcn/ui resmi: tambah, cari, perbaiki, dan susun komponen",
+      "license": "MIT",
+      "category": "library"
+    },
+    "tailwind-design-system": {
+      "source": "github:wshobson/agents/plugins/frontend-mobile-development/skills/tailwind-design-system@e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "description": "Design system Tailwind v4: token, komponen, pola responsif",
+      "license": "MIT",
+      "category": "library"
+    },
+    "unocss": {
+      "source": "github:antfu/skills/skills/unocss@891e3274dce6202665d6ad8bf5c5e629c102f31f",
+      "description": "UnoCSS: engine atomic CSS, rule, preset, konfigurasi",
+      "license": "MIT",
+      "category": "library"
+    },
+    "hono": {
+      "source": "github:honojs/skills/skills/hono@e54ce51f6effaeb574ebd2629e89e086e14a2db3",
+      "description": "Hono: routing, middleware, validasi, JSX, testing",
+      "license": "MIT",
+      "category": "backend"
+    },
+    "workers-best-practices": {
+      "source": "github:cloudflare/skills/skills/workers-best-practices@47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "description": "Best practice Cloudflare Workers untuk produksi",
+      "license": "Apache-2.0",
+      "category": "backend"
+    },
+    "wrangler": {
+      "source": "github:cloudflare/skills/skills/wrangler@47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "description": "Wrangler CLI: jalankan dan debug konfigurasi Workers",
+      "license": "Apache-2.0",
+      "category": "backend"
+    },
+    "durable-objects": {
+      "source": "github:cloudflare/skills/skills/durable-objects@47dfc2ce969bf62acf8bc231198ade4bb02712e0",
+      "description": "Cloudflare Durable Objects: state persisten dan koordinasi",
+      "license": "Apache-2.0",
+      "category": "backend"
+    },
+    "prisma-orm-setup": {
+      "source": "github:prisma/skills/prisma-orm-setup@8bc720f16102b3acce16e789c027f19b26492e87",
+      "description": "Pasang Prisma ORM dan hubungkan ke database",
+      "license": "MIT",
+      "category": "database"
+    },
+    "prisma-client-api": {
+      "source": "github:prisma/skills/prisma-client-api@8bc720f16102b3acce16e789c027f19b26492e87",
+      "description": "Referensi Prisma Client: query, filter, operator",
+      "license": "MIT",
+      "category": "database"
+    },
+    "prisma-cli": {
+      "source": "github:prisma/skills/prisma-cli@8bc720f16102b3acce16e789c027f19b26492e87",
+      "description": "Referensi CLI Prisma 7: migrate, generate, db",
+      "license": "MIT",
+      "category": "database"
+    },
+    "prisma-postgres-setup": {
+      "source": "github:prisma/skills/prisma-postgres-setup@8bc720f16102b3acce16e789c027f19b26492e87",
+      "description": "Siapkan Prisma Postgres dan hubungkan ke aplikasi",
+      "license": "MIT",
+      "category": "database"
+    },
+    "prisma-upgrade-v7": {
+      "source": "github:prisma/skills/prisma-upgrade-v7@8bc720f16102b3acce16e789c027f19b26492e87",
+      "description": "Panduan migrasi Prisma v6 ke v7 beserta breaking change",
+      "license": "MIT",
+      "category": "database"
+    },
+    "firebase-basics": {
+      "source": "github:firebase/agent-skills/skills/firebase-basics@2651897b88c2dd3313f4f1b348d46f42ec0b420f",
+      "description": "Dasar Firebase: setup proyek, CLI, layanan inti",
+      "license": "Apache-2.0",
+      "category": "database"
+    },
+    "firebase-firestore": {
+      "source": "github:firebase/agent-skills/skills/firebase-firestore@2651897b88c2dd3313f4f1b348d46f42ec0b420f",
+      "description": "Firestore: model data, query, dan penggunaan",
+      "license": "Apache-2.0",
+      "category": "database"
+    },
+    "firebase-auth-basics": {
+      "source": "github:firebase/agent-skills/skills/firebase-auth-basics@2651897b88c2dd3313f4f1b348d46f42ec0b420f",
+      "description": "Firebase Authentication: setup dan pola sign-in",
+      "license": "Apache-2.0",
+      "category": "database"
+    },
+    "firebase-security-rules-auditor": {
+      "source": "github:firebase/agent-skills/skills/firebase-security-rules-auditor@2651897b88c2dd3313f4f1b348d46f42ec0b420f",
+      "description": "Audit security rules Firebase terhadap celah akses",
+      "license": "Apache-2.0",
+      "category": "database"
+    },
+    "convex": {
+      "source": "github:get-convex/agent-skills/skills/convex@13849038a4d674250dceac448da2ae1a846d4d28",
+      "description": "Convex: backend reaktif TypeScript, skema, query, mutation",
+      "license": "Apache-2.0",
+      "category": "database"
+    },
+    "convex-auth": {
+      "source": "github:get-convex/agent-skills/skills/convex-auth@13849038a4d674250dceac448da2ae1a846d4d28",
+      "description": "Tambah sign-in Convex Auth ke app Convex",
+      "license": "Apache-2.0",
+      "category": "database"
+    },
+    "convex-optimize": {
+      "source": "github:get-convex/agent-skills/skills/convex-optimize@13849038a4d674250dceac448da2ae1a846d4d28",
+      "description": "Audit dan optimasi app Convex: keamanan, skala, observability",
+      "license": "Apache-2.0",
+      "category": "database"
+    },
+    "mongodb-schema-design": {
+      "source": "github:mongodb/agent-skills/skills/mongodb-schema-design@967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "description": "MongoDB: pola dan anti-pola desain skema",
+      "license": "Apache-2.0",
+      "category": "database"
+    },
+    "mongodb-query-optimizer": {
+      "source": "github:mongodb/agent-skills/skills/mongodb-query-optimizer@967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "description": "MongoDB: optimasi query dan index",
+      "license": "Apache-2.0",
+      "category": "database"
+    },
+    "mongodb-connection": {
+      "source": "github:mongodb/agent-skills/skills/mongodb-connection@967cbea1a51e6b9387304e1e88ebf57151207c70",
+      "description": "MongoDB: konfigurasi koneksi, pool, dan timeout driver",
+      "license": "Apache-2.0",
+      "category": "database"
+    },
+    "redis-core": {
+      "source": "github:redis/agent-skills/skills/redis-core@74708dab4b3f81a9845803c3f642a4f7d443af69",
+      "description": "Redis: pilih struktur data yang tepat dan modeling",
+      "license": "MIT",
+      "category": "database"
+    },
+    "redis-connections": {
+      "source": "github:redis/agent-skills/skills/redis-connections@74708dab4b3f81a9845803c3f642a4f7d443af69",
+      "description": "Redis: pooling, pipelining, dan penanganan koneksi klien",
+      "license": "MIT",
+      "category": "database"
+    },
+    "redis-security": {
+      "source": "github:redis/agent-skills/skills/redis-security@74708dab4b3f81a9845803c3f642a4f7d443af69",
+      "description": "Redis: autentikasi, ACL, TLS, least privilege",
+      "license": "MIT",
+      "category": "database"
+    },
+    "upstash-redis-js": {
+      "source": "github:upstash/skills/skills/upstash-redis-js@e6ffc32433793053aa6f151d64e477d395933ecd",
+      "description": "Upstash Redis SDK (@upstash/redis) untuk serverless dan edge",
+      "license": "MIT",
+      "category": "database"
+    },
+    "upstash-ratelimit-js": {
+      "source": "github:upstash/skills/skills/upstash-ratelimit-js@e6ffc32433793053aa6f151d64e477d395933ecd",
+      "description": "Rate limiting serverless pakai @upstash/ratelimit",
+      "license": "MIT",
+      "category": "database"
+    },
+    "upstash-qstash-js": {
+      "source": "github:upstash/skills/skills/upstash-qstash-js@e6ffc32433793053aa6f151d64e477d395933ecd",
+      "description": "Upstash QStash: antrean pesan dan scheduler berbasis HTTP",
+      "license": "MIT",
+      "category": "database"
+    },
+    "upstash-workflow-js": {
+      "source": "github:upstash/skills/skills/upstash-workflow-js@e6ffc32433793053aa6f151d64e477d395933ecd",
+      "description": "Upstash Workflow: alur panjang yang tahan gagal di serverless",
+      "license": "MIT",
+      "category": "database"
+    },
+    "turso-db": {
+      "source": "github:tursodatabase/agent-skills/skills/turso-db@34ced52fd1bd32e802622126e299cfa886d68441",
+      "description": "Turso: database SQLite in-process",
+      "license": "MIT",
+      "category": "database"
+    },
+    "turso-cloud": {
+      "source": "github:tursodatabase/agent-skills/skills/turso-cloud@34ced52fd1bd32e802622126e299cfa886d68441",
+      "description": "Turso Cloud: SQLite terkelola dan replikasi",
+      "license": "MIT",
+      "category": "database"
+    },
+    "planetscale-best-practices-matrix": {
+      "source": "github:planetscale/skills/planetscale-best-practices-matrix@999045cfbad79222f38a99599eb96bc736feabee",
+      "description": "PlanetScale: matriks rekomendasi keamanan dan observability",
+      "license": "MIT",
+      "category": "database"
+    },
+    "planetscale-query-insights-and-tags": {
+      "source": "github:planetscale/skills/planetscale-query-insights-and-tags@999045cfbad79222f38a99599eb96bc736feabee",
+      "description": "PlanetScale: Insights dan query tag buat cari query berisiko",
+      "license": "MIT",
+      "category": "database"
+    },
+    "planetscale-postgres-safety-review": {
+      "source": "github:planetscale/skills/planetscale-postgres-safety-review@999045cfbad79222f38a99599eb96bc736feabee",
+      "description": "PlanetScale Postgres: review keamanan (traffic control, role, backup)",
+      "license": "MIT",
+      "category": "database"
+    },
+    "clerk": {
+      "source": "github:clerk/skills/skills/clerk@9ba9d98bccce7ad4729e144dd6ca79274eb7db13",
+      "description": "Clerk: router skill buat auth, CLI, dan setup",
+      "license": "MIT",
+      "category": "database"
+    },
+    "clerk-setup": {
+      "source": "github:clerk/skills/skills/clerk-setup@9ba9d98bccce7ad4729e144dd6ca79274eb7db13",
+      "description": "Pasang Clerk di projek apa pun lewat plugin dan CLI",
+      "license": "MIT",
+      "category": "database"
+    },
+    "clerk-nextjs-patterns": {
+      "source": "github:clerk/skills/skills/clerk-nextjs-patterns@9ba9d98bccce7ad4729e144dd6ca79274eb7db13",
+      "description": "Clerk di Next.js: middleware, Server Actions, caching",
+      "license": "MIT",
+      "category": "database"
+    },
+    "clerk-react-patterns": {
+      "source": "github:clerk/skills/skills/clerk-react-patterns@9ba9d98bccce7ad4729e144dd6ca79274eb7db13",
+      "description": "Clerk di React SPA: ClerkProvider, hook useAuth/useUser",
+      "license": "MIT",
+      "category": "database"
+    },
+    "clerk-vue-patterns": {
+      "source": "github:clerk/skills/skills/clerk-vue-patterns@9ba9d98bccce7ad4729e144dd6ca79274eb7db13",
+      "description": "Clerk di Vue 3: composable dan guard Vue Router",
+      "license": "MIT",
+      "category": "database"
+    },
+    "clerk-webhooks": {
+      "source": "github:clerk/skills/skills/clerk-webhooks@9ba9d98bccce7ad4729e144dd6ca79274eb7db13",
+      "description": "Clerk webhook: event real-time dan sinkronisasi data",
+      "license": "MIT",
+      "category": "database"
+    },
+    "expo-native-ui": {
+      "source": "github:expo/skills/plugins/expo/skills/expo-native-ui@1223b9b2e3e2081f6728369472601990515d9c58",
+      "description": "Expo: layar bergaya native (Apple HIG, kontrol native)",
+      "license": "MIT",
+      "category": "mobile"
+    },
+    "expo-data-fetching": {
+      "source": "github:expo/skills/plugins/expo/skills/expo-data-fetching@1223b9b2e3e2081f6728369472601990515d9c58",
+      "description": "Expo: fetch data, React Query, SWR, request terautentikasi",
+      "license": "MIT",
+      "category": "mobile"
+    },
+    "expo-animation": {
+      "source": "github:expo/skills/plugins/expo/skills/expo-animation@1223b9b2e3e2081f6728369472601990515d9c58",
+      "description": "Animasi di React Native dan Expo, urutan keputusan yang benar",
+      "license": "MIT",
+      "category": "mobile"
+    },
+    "eas-update": {
+      "source": "github:expo/skills/plugins/expo/skills/eas-update@1223b9b2e3e2081f6728369472601990515d9c58",
+      "description": "EAS Update: update JavaScript over-the-air untuk Expo",
+      "license": "MIT",
+      "category": "mobile"
+    },
+    "playwright-cli": {
+      "source": "github:microsoft/playwright-cli/skills/playwright-cli@bca79d3697a752a0b7fbfaeb09bcff18b9dab0a2",
+      "description": "Playwright CLI: otomatisasi browser dan testing halaman web",
+      "license": "Apache-2.0",
+      "category": "workflow"
+    },
+    "vitest": {
+      "source": "github:antfu/skills/skills/vitest@891e3274dce6202665d6ad8bf5c5e629c102f31f",
+      "description": "Vitest: unit test cepat, mocking, API mirip Jest",
+      "license": "MIT",
+      "category": "workflow"
     }
   },
   "presets": {
@@ -322,7 +832,8 @@
       "extends": [
         "fe-design",
         "backend-optimized",
-        "backend-secure"
+        "backend-secure",
+        "svelte"
       ],
       "skills": [
         "conventional-commits"
@@ -338,7 +849,8 @@
       "extends": [
         "fe-design",
         "backend-optimized",
-        "backend-secure"
+        "backend-secure",
+        "nextjs"
       ],
       "skills": [
         "react-best-practices",
@@ -347,6 +859,207 @@
       "detect": {
         "deps": [
           "next"
+        ]
+      }
+    },
+    "gsap": {
+      "description": "Animasi GSAP: API inti, timeline, ScrollTrigger, plugin, React",
+      "skills": [
+        "gsap-core",
+        "gsap-timeline",
+        "gsap-scrolltrigger",
+        "gsap-plugins",
+        "gsap-utils",
+        "gsap-react",
+        "gsap-performance",
+        "gsap-frameworks"
+      ],
+      "detect": {
+        "deps": [
+          "gsap"
+        ]
+      }
+    },
+    "threejs": {
+      "description": "Three.js dan React Three Fiber: scene, shader, material, performa",
+      "skills": [
+        "threejs-fundamentals",
+        "threejs-animation",
+        "threejs-shaders",
+        "threejs-materials",
+        "threejs-lighting",
+        "threejs-interaction",
+        "threejs-performance",
+        "threejs-react-three-fiber",
+        "r3f-best-practices",
+        "three-best-practices"
+      ],
+      "detect": {
+        "deps": [
+          "three"
+        ]
+      }
+    },
+    "nextjs": {
+      "description": "Next.js: performa, bundle, cache, dev loop",
+      "skills": [
+        "next-performance",
+        "next-bundle-optimizer",
+        "next-dev-loop",
+        "next-cache-components-optimizer"
+      ],
+      "detect": {
+        "deps": [
+          "next"
+        ]
+      }
+    },
+    "svelte": {
+      "description": "Svelte 5: best practice dan tool dokumentasi",
+      "skills": [
+        "svelte-core-bestpractices",
+        "svelte-code-writer"
+      ],
+      "detect": {
+        "deps": [
+          "svelte"
+        ]
+      }
+    },
+    "vue": {
+      "description": "Vue 3: Composition API, router, Pinia, testing",
+      "skills": [
+        "vue",
+        "vue-best-practices",
+        "vue-router-best-practices",
+        "vue-pinia-best-practices",
+        "vue-testing-best-practices"
+      ],
+      "detect": {
+        "deps": [
+          "vue"
+        ]
+      }
+    },
+    "nuxt": {
+      "description": "Nuxt: Vue + SSR + Nuxt UI + Vite",
+      "extends": [
+        "vue"
+      ],
+      "skills": [
+        "nuxt",
+        "nuxt-ui",
+        "vite"
+      ],
+      "detect": {
+        "deps": [
+          "nuxt"
+        ]
+      }
+    },
+    "angular": {
+      "description": "Angular: kode, arsitektur, dan app baru lewat CLI",
+      "skills": [
+        "angular-developer",
+        "angular-new-app"
+      ],
+      "detect": {
+        "deps": [
+          "@angular/core"
+        ]
+      }
+    },
+    "shadcn-tailwind": {
+      "description": "UI kit: shadcn/ui + design system Tailwind",
+      "skills": [
+        "shadcn",
+        "tailwind-design-system"
+      ],
+      "detect": {
+        "deps": [
+          "tailwindcss"
+        ]
+      }
+    },
+    "prisma": {
+      "description": "Prisma ORM: setup, client API, CLI, Prisma Postgres, upgrade v7",
+      "skills": [
+        "prisma-orm-setup",
+        "prisma-client-api",
+        "prisma-cli",
+        "prisma-postgres-setup",
+        "prisma-upgrade-v7"
+      ],
+      "detect": {
+        "deps": [
+          "@prisma/client"
+        ]
+      }
+    },
+    "firebase": {
+      "description": "Firebase: Firestore, Auth, audit security rules",
+      "skills": [
+        "firebase-basics",
+        "firebase-firestore",
+        "firebase-auth-basics",
+        "firebase-security-rules-auditor"
+      ],
+      "detect": {
+        "deps": [
+          "firebase"
+        ]
+      }
+    },
+    "convex": {
+      "description": "Convex: backend reaktif, auth, optimasi",
+      "skills": [
+        "convex",
+        "convex-auth",
+        "convex-optimize"
+      ],
+      "detect": {
+        "deps": [
+          "convex"
+        ]
+      }
+    },
+    "clerk": {
+      "description": "Clerk: auth di Next.js, React, Vue, plus webhook",
+      "skills": [
+        "clerk",
+        "clerk-setup",
+        "clerk-nextjs-patterns",
+        "clerk-react-patterns",
+        "clerk-vue-patterns",
+        "clerk-webhooks"
+      ]
+    },
+    "upstash": {
+      "description": "Upstash: Redis serverless, rate limit, QStash, Workflow",
+      "skills": [
+        "upstash-redis-js",
+        "upstash-ratelimit-js",
+        "upstash-qstash-js",
+        "upstash-workflow-js"
+      ],
+      "detect": {
+        "deps": [
+          "@upstash/redis"
+        ]
+      }
+    },
+    "expo": {
+      "description": "Mobile: React Native + Expo",
+      "skills": [
+        "react-native-skills",
+        "expo-native-ui",
+        "expo-data-fetching",
+        "expo-animation",
+        "eas-update"
+      ],
+      "detect": {
+        "deps": [
+          "expo"
         ]
       }
     }

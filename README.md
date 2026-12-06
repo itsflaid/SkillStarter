@@ -101,9 +101,23 @@ Skill sendiri ada di `registry/skills/`, sisanya nunjuk ke repo orang lain dan *
 | `backend-secure` | anti-slop-secure-web, security-and-hardening, sharp-edges |
 | `code-audit` | audit-context-building, code-review-and-quality, differential-review, sharp-edges, fp-check, variant-analysis, code-audit-report |
 | `sveltekit-fullstack` | fe-design + backend-optimized + backend-secure + conventional-commits |
-| `nextjs-fullstack` | fe-design + backend-optimized + backend-secure + react-best-practices + conventional-commits |
+| `nextjs-fullstack` | fe-design + backend-optimized + backend-secure + nextjs + react-best-practices + conventional-commits |
+| `nextjs` | next-performance, next-bundle-optimizer, next-dev-loop, next-cache-components-optimizer |
+| `svelte` | svelte-core-bestpractices, svelte-code-writer |
+| `vue` | vue, vue-best-practices, vue-router-best-practices, vue-pinia-best-practices, vue-testing-best-practices |
+| `nuxt` | vue + nuxt, nuxt-ui, vite |
+| `angular` | angular-developer, angular-new-app |
+| `gsap` | gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-plugins, gsap-utils, gsap-react, gsap-performance, gsap-frameworks |
+| `threejs` | threejs-* (8 skill), r3f-best-practices, three-best-practices |
+| `shadcn-tailwind` | shadcn, tailwind-design-system |
+| `prisma` | prisma-orm-setup, prisma-client-api, prisma-cli, prisma-postgres-setup, prisma-upgrade-v7 |
+| `firebase` | firebase-basics, firebase-firestore, firebase-auth-basics, firebase-security-rules-auditor |
+| `convex` | convex, convex-auth, convex-optimize |
+| `clerk` | clerk, clerk-setup, clerk-nextjs-patterns, clerk-react-patterns, clerk-vue-patterns, clerk-webhooks |
+| `upstash` | upstash-redis-js, upstash-ratelimit-js, upstash-qstash-js, upstash-workflow-js |
+| `expo` | react-native-skills, expo-native-ui, expo-data-fetching, expo-animation, eas-update |
 
-Sumber skill pihak ketiga: `anthropics/skills`, `vercel-labs/agent-skills`, `addyosmani/agent-skills`, `supabase/agent-skills`, `neondatabase/agent-skills`, `trailofbits/skills`. Lisensinya MIT / Apache-2.0, kecuali skill Trail of Bits yang **CC-BY-SA-4.0** (di-link, nggak disalin ke repo ini; kalau skill-nya kamu modifikasi lalu bagikan, ikuti aturan ShareAlike). Mau update versinya? Ganti SHA di `registry/registry.json`, lalu `skillstarter add <skill>` ulang.
+Sumber skill pihak ketiga: `anthropics/skills`, `vercel-labs/agent-skills`, `addyosmani/agent-skills`, `supabase/agent-skills`, `neondatabase/agent-skills`, `trailofbits/skills`, plus repo resmi library: `greensock/gsap-skills`, `vercel/next.js`, `sveltejs/ai-tools`, `angular/skills`, `shadcn-ui/ui`, `nuxt/ui`, `prisma/skills`, `firebase/agent-skills`, `get-convex/agent-skills`, `expo/skills`, dan lainnya (lihat `list --available`). Skill komunitas: `vuejs-ai/skills`, `antfu/skills`, `CloudAI-X/threejs-skills`, `emalorenzo/three-agent-skills`, `patricio0312rev/skills`, `wshobson/agents`. Lisensinya MIT / Apache-2.0, kecuali skill Trail of Bits yang **CC-BY-SA-4.0** (di-link, nggak disalin ke repo ini; kalau skill-nya kamu modifikasi lalu bagikan, ikuti aturan ShareAlike). Mau update versinya? Ganti SHA di `registry/registry.json`, lalu `skillstarter add <skill>` ulang.
 
 **Banyak registry:** `skillstarter registry add kawan github:kawan/skills`. Kalau id yang sama ada di dua registry, tulis pakai prefix: `skillstarter add kawan/frontend-design`.
 

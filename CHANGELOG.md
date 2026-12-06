@@ -7,6 +7,17 @@ dan proyek ini memakai [Semantic Versioning](https://semver.org/lang/id/).
 
 ## [Unreleased]
 
+### Added
+
+- Kategori baru: Framework Web, Library UI & Animasi, Database & Auth, Mobile. "Backend & Database" dipecah jadi "Backend & API" dan "Database & Auth", "Git & Workflow" jadi "Workflow & Tooling".
+- 85 skill pihak ketiga (dipin ke SHA): GSAP, Three.js/R3F, Framer Motion, shadcn, Tailwind, UnoCSS, Next.js, Svelte, Vue, Nuxt, Angular, React Router, Hono, Cloudflare, Prisma, Firebase, Convex, MongoDB, Redis, Upstash, Turso, PlanetScale, Clerk, Expo, Playwright, Vitest.
+- Preset per library dengan auto-detect dari `package.json`: `gsap`, `threejs`, `nextjs`, `svelte`, `vue`, `nuxt`, `angular`, `shadcn-tailwind`, `prisma`, `firebase`, `convex`, `clerk`, `upstash`, `expo`.
+
+### Changed
+
+- `react-best-practices` pindah ke Framework Web; `supabase-postgres-best-practices` dan `neon-postgres` pindah ke Database & Auth.
+- `nextjs-fullstack` dan `sveltekit-fullstack` sekarang ikut memuat preset `nextjs` dan `svelte`.
+
 ## [0.3.0] - 2026-12-06
 
 ### Added

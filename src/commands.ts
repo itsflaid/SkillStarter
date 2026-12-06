@@ -33,12 +33,16 @@ const idOfRef = (ref: string) => (isDirectSource(ref) ? deriveId(ref) : ref.spli
 
 const CATEGORY_LABELS: Record<string, string> = {
   frontend: "Frontend & Desain",
-  backend: "Backend & Database",
+  framework: "Framework Web",
+  library: "Library UI & Animasi",
+  backend: "Backend & API",
+  database: "Database & Auth",
+  mobile: "Mobile",
   security: "Keamanan",
   audit: "Review & Audit",
-  workflow: "Git & Workflow",
+  workflow: "Workflow & Tooling",
 };
-const CATEGORY_ORDER = ["frontend", "backend", "security", "audit", "workflow"];
+const CATEGORY_ORDER = ["frontend", "framework", "library", "backend", "database", "mobile", "security", "audit", "workflow"];
 
 function groupByCategory<T>(items: T[], getCat: (t: T) => string | undefined): { key: string; label: string; items: T[] }[] {
   const map = new Map<string, T[]>();
