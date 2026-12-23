@@ -9,6 +9,7 @@ dan proyek ini memakai [Semantic Versioning](https://semver.org/lang/id/).
 
 ### Added
 
+- 16 skill komunitas (dipin ke SHA): ponytail (+review, audit), caveman, grill-me, grilling, handoff, diagnosing-bugs, tdd, systematic-debugging, verification-before-completion, impeccable, hallmark, diagram-design, security-audit, humanizer. Preset baru: `lean`, `planning-debug`.
 - Kategori baru: Framework Web, Library UI & Animasi, Database & Auth, Mobile. "Backend & Database" dipecah jadi "Backend & API" dan "Database & Auth", "Git & Workflow" jadi "Workflow & Tooling".
 - 85 skill pihak ketiga (dipin ke SHA): GSAP, Three.js/R3F, Framer Motion, shadcn, Tailwind, UnoCSS, Next.js, Svelte, Vue, Nuxt, Angular, React Router, Hono, Cloudflare, Prisma, Firebase, Convex, MongoDB, Redis, Upstash, Turso, PlanetScale, Clerk, Expo, Playwright, Vitest.
 - Preset per library dengan auto-detect dari `package.json`: `gsap`, `threejs`, `nextjs`, `svelte`, `vue`, `nuxt`, `angular`, `shadcn-tailwind`, `prisma`, `firebase`, `convex`, `clerk`, `upstash`, `expo`.

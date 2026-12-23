@@ -823,6 +823,156 @@
       "description": "Buat dan jaga spesifikasi OpenAPI 3.1 dari kode atau design-first",
       "license": "MIT",
       "category": "backend"
+    },
+    "ponytail": {
+      "source": "github:DietrichGebert/ponytail/skills/ponytail@c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "description": "Solusi sekecil mungkin yang tetap beres, anti over-engineering",
+      "license": "MIT",
+      "tags": [
+        "lean"
+      ],
+      "category": "workflow"
+    },
+    "ponytail-review": {
+      "source": "github:DietrichGebert/ponytail/skills/ponytail-review@c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "description": "Review perubahan: benar, aman, ber-test, tanpa baris mubazir",
+      "license": "MIT",
+      "tags": [
+        "lean",
+        "review"
+      ],
+      "category": "audit"
+    },
+    "ponytail-audit": {
+      "source": "github:DietrichGebert/ponytail/skills/ponytail-audit@c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+      "description": "Audit satu repo: bug, lubang keamanan, dan yang bisa dihapus",
+      "license": "MIT",
+      "tags": [
+        "lean",
+        "audit"
+      ],
+      "category": "audit"
+    },
+    "caveman": {
+      "source": "github:JuliusBrussee/caveman/skills/caveman@95227c7c981aa64e97c2398cb3d704e2612fe4b7",
+      "description": "Jawaban super ringkas buat hemat token",
+      "license": "MIT",
+      "tags": [
+        "token"
+      ],
+      "category": "workflow"
+    },
+    "grill-me": {
+      "source": "github:mattpocock/skills/skills/productivity/grill-me@6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "description": "Diinterogasi soal rencana/desain sebelum ngoding (butuh grilling)",
+      "license": "MIT",
+      "tags": [
+        "planning"
+      ],
+      "category": "workflow"
+    },
+    "grilling": {
+      "source": "github:mattpocock/skills/skills/productivity/grilling@6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "description": "Mesin tanya-jawab yang dipakai grill-me",
+      "license": "MIT",
+      "tags": [
+        "planning"
+      ],
+      "category": "workflow"
+    },
+    "handoff": {
+      "source": "github:mattpocock/skills/skills/productivity/handoff@6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "description": "Rangkum sesi jadi dokumen serah terima buat agent berikutnya",
+      "license": "MIT",
+      "tags": [
+        "context"
+      ],
+      "category": "workflow"
+    },
+    "diagnosing-bugs": {
+      "source": "github:mattpocock/skills/skills/engineering/diagnosing-bugs@6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "description": "Loop diagnosis buat bug susah dan regresi performa",
+      "license": "MIT",
+      "tags": [
+        "debug"
+      ],
+      "category": "workflow"
+    },
+    "tdd": {
+      "source": "github:mattpocock/skills/skills/engineering/tdd@6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+      "description": "Red-green-refactor dengan test yang layak disimpan",
+      "license": "MIT",
+      "tags": [
+        "test"
+      ],
+      "category": "workflow"
+    },
+    "systematic-debugging": {
+      "source": "github:obra/superpowers/skills/systematic-debugging@522986dabe61efd8bee711a6ffe30df679cf6195",
+      "description": "Cari akar masalah dulu sebelum fix",
+      "license": "MIT",
+      "tags": [
+        "debug"
+      ],
+      "category": "workflow"
+    },
+    "verification-before-completion": {
+      "source": "github:obra/superpowers/skills/verification-before-completion@522986dabe61efd8bee711a6ffe30df679cf6195",
+      "description": "Wajib ada bukti jalan sebelum bilang selesai",
+      "license": "MIT",
+      "tags": [
+        "verify"
+      ],
+      "category": "workflow"
+    },
+    "impeccable": {
+      "source": "github:pbakaus/impeccable/plugin/skills/impeccable@ffe5389fa7e3e17b82239604f6837ea1b15e47d6",
+      "description": "Desain, critique, audit, dan polish frontend",
+      "license": "Apache-2.0",
+      "tags": [
+        "fe",
+        "design"
+      ],
+      "category": "frontend"
+    },
+    "hallmark": {
+      "source": "github:Nutlope/hallmark/skills/hallmark@04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "description": "Bikin UI baru yang nggak kelihatan hasil generate",
+      "license": "MIT",
+      "tags": [
+        "fe",
+        "design",
+        "anti-slop"
+      ],
+      "category": "frontend"
+    },
+    "diagram-design": {
+      "source": "github:cathrynlavery/diagram-design/skills/diagram-design@aadb0331b392a43329d6bae45f5976e22a519a24",
+      "description": "Diagram HTML/SVG (arsitektur, flow, ERD) yang rapi",
+      "license": "MIT",
+      "tags": [
+        "diagram"
+      ],
+      "category": "frontend"
+    },
+    "security-audit": {
+      "source": "github:cloudflare/security-audit-skill/skills/security-audit@ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "description": "Audit keamanan berbukti dari Cloudflare",
+      "license": "MIT",
+      "tags": [
+        "security",
+        "audit"
+      ],
+      "category": "security"
+    },
+    "humanizer": {
+      "source": "github:blader/humanizer/skills/humanizer@772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "description": "Buang ciri tulisan AI dari teks",
+      "license": "MIT",
+      "tags": [
+        "writing"
+      ],
+      "category": "workflow"
     }
   },
   "presets": {
@@ -1131,6 +1281,23 @@
         "api-design-principles",
         "nodejs-backend",
         "openapi-spec-generation"
+      ]
+    },
+    "lean": {
+      "description": "Kode sesedikit mungkin, tetap terbukti jalan",
+      "skills": [
+        "ponytail",
+        "ponytail-review",
+        "verification-before-completion"
+      ]
+    },
+    "planning-debug": {
+      "description": "Matangin rencana, debug sampai akar",
+      "skills": [
+        "grill-me",
+        "grilling",
+        "diagnosing-bugs",
+        "handoff"
       ]
     }
   }
